@@ -1,3 +1,5 @@
+![ATLAS Robotics Operations Lab](public/ATLAS.png)
+
 # ATLAS | Robotics Operations Lab
 
 **[Run the live demo](https://atlasopslab.com/)** · Antonio Martino · Robotics operations and workforce planning
@@ -49,3 +51,13 @@ npm run build
 ```
 
 The Node suite mocks provider replies. The smoke test uses a DOM stub. Neither validates a browser layout. For local viewing serve the directory on localhost or open index.html in a browser. For hosted AI deploy with netlify.toml and Netlify AI Gateway configured, and update the exact origin allowlist in gateway.mjs if the domain changes. Never include credentials in browser code or a deployment ZIP.
+
+## Model validation
+
+[Download the business case](public/ATLAS-Case.pdf) · [Training code](public/train.py)
+
+Download train_FD001.txt from the source listed in the script. Run `python3 public/train.py train_FD001.txt`. NASA C-MAPSS is a simulation of turbofan degradation. Engines 1–80 train a standardized nearest-centroid model with ten sensor channels. Engines 81–100 supply 4,493 evaluation readings. The target is fewer than 30 cycles remaining. The threshold-zero classifier catches 573 of 600 late readings and incorrectly flags 380 of 3,893 earlier readings. The UI replays four samples with rounded coefficients. Threshold comparisons are exploratory and repeated cycles are correlated. The model has no validated application to actual robot maintenance.
+
+## Usability protocol
+
+Start the timed review in Model lab. Follow the repair and relief sequence, then adjust the threshold until 532 late readings are caught. Record completion time, navigation errors and whether the reviewer can explain the two blockers. The timer runs locally. Human feedback has not yet been collected.

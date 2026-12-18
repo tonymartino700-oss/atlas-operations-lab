@@ -1,1 +1,1 @@
-{"name":"atlas-ops-lab","private":true,"version":"0.15.0","type":"module","scripts":{"build":"vite build","test":"node --test test.mjs && node smoke.cjs"},"dependencies":{"@netlify/blobs":"^10.0.0","vite":"^6.4.0"}}
+{"name":"atlas-ops-lab","private":true,"version":"0.16.0","type":"module","scripts":{"build":"vite build","test":"node --test test.mjs && node smoke.cjs"},"dependencies":{"@netlify/blobs":"^10.0.0","vite":"^6.4.0"}}

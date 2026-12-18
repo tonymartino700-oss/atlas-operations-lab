@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ATLAS · Robotics Operations Lab | Antonio Martino</title><meta name="description" content="Run a simulated robotics shift, compare 812 staffing and repair responses, and test the cost of delays."><meta name=robots content="noindex,nofollow"><meta name=referrer content=no-referrer>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta property="og:image" content="https://atlasopslab.com/ATLAS.png"><meta property="og:title" content="ATLAS | Robotics Operations Lab"><title>ATLAS · Robotics Operations Lab | Antonio Martino</title><meta name="description" content="Run a simulated robotics shift, compare 812 staffing and repair responses, and test the cost of delays."><meta name=robots content="noindex,nofollow"><meta name=referrer content=no-referrer>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eff3f6;color:#13253a;font:15px/1.5 system-ui}main,nav{max-width:1250px;margin:auto;padding:0 4%}header{background:#102238;color:white}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{height:68px}strong{letter-spacing:4px;font-size:20px}strong:before{content:'◢ ';color:#50dfbe}small,label,summary{font-size:13px;font-weight:600}nav small{color:#a7c1d4}h1,h2,p{margin:0}h1{font-size:clamp(27px,4vw,38px);letter-spacing:-1.6px}h2{font-size:18px;letter-spacing:-.4px}p,footer{color:#53697e;font-size:14px}main{padding-block:30px}.grid{display:grid;gap:16px;margin-top:19px;grid-template-columns:repeat(4,1fr)}article,details{background:white;border:1px solid #dbe3ea;border-radius:15px;padding:20px;box-shadow:0 3px 6px #15335504}.split{grid-template-columns:1.42fr 1fr}.num{font-size:32px;letter-spacing:-1px;font-weight:680;font-variant-numeric:tabular-nums}.good{color:#00745f}.bad{color:#bb411e}button,select,input{font:inherit;color:inherit;border:1px solid #ccd7df;border-radius:8px;background:white;padding:10px;cursor:pointer}button{font-weight:620;font-size:14px}button:hover,button:focus-visible{outline:2px solid #2ebda6}.primary{background:#123956;color:white;border:none;padding:13px 20px}.zone{display:grid;grid-template-columns:95px 1fr;align-items:center;border-top:1px solid #e6edf2;padding:14px 0}.cells{display:grid;grid-template-columns:repeat(18,1fr);gap:4px}.cells button{padding:0;aspect-ratio:1;border:none;border-radius:4px;background:#139c86}.cells .idle{background:#dae3ed}.cells .fail{background:repeating-linear-gradient(45deg,#cd4829 0 4px,#ef7655 4px 7px)}.cells .fix{background:#5478df}.legend{font-size:12px;margin:16px 0}.note{padding:14px;border-radius:10px;background:#eff5fa;font-size:14px;margin:14px 0}.plan{width:100%;text-align:left;margin:5px 0;padding:12px}.selected{border-color:#038877;background:#edfbf7;box-shadow:0 0 0 1px #038877}.tag{font:600 11px monospace;letter-spacing:1.4px;text-transform:uppercase;color:#00745f}.track{height:8px;background:#e9eff3;border-radius:4px;margin:7px 0 14px;overflow:hidden}.track div{height:100%;background:#158e80}details,footer{margin-top:17px}summary{cursor:pointer}input{width:95px}label{display:grid;gap:5px}details p{margin:12px 0}footer{font-size:12px}#status{font-size:13px} @media(max-width:880px){.grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}article{padding:14px}.num{font-size:26px}.zone{grid-template-columns:81px 1fr}.cells{grid-template-columns:repeat(12,1fr);gap:3px}nav small{font-size:11px}.grid{gap:9px}}
 
@@ -230,7 +230,7 @@ body:has(#liveOps:not([hidden])) #sections button{font-size:13px;padding:7px 10p
 #liveOps button:focus-visible{outline:3px solid #059ac4;outline-offset:3px}
 @media(max-width:800px){#liveOps #stage{grid-template-columns:1fr}#liveOps #story{padding:20px 20px 0}#liveOps #story p{margin:10px 0 14px}body:has(#liveOps:not([hidden])) #sections{flex-wrap:nowrap;overflow:auto;max-width:100%;white-space:nowrap}body:has(#liveOps:not([hidden])) .topbar{min-width:0;display:block}#liveOps #readout{font-size:11px}}
 </style>
-<article id="stage">
+<div class="fx" style="margin-bottom:12px"><b>ATLAS &nbsp; / &nbsp; Control room</b><div class="fx"><button id="jumpAT">Model lab &amp; testing ↓</button><a href="/ATLAS-Case.pdf" download>Business case PDF</a></div></div><article id="stage">
 <div id="story"><div class="tag" id="storyTag">ROBOTICS OPERATIONS / SIMULATION</div>
 <h1 id="storyTitle">Run the shift.</h1>
 <p id="storyCopy">A robot is down and its operator is away. Which action gets production moving again?</p>
@@ -273,6 +273,20 @@ body:has(#liveOps:not([hidden])) #sections button{font-size:13px;padding:7px 10p
 <div class="cols"><article><h3>Shift assistant</h3><small>Local calculations · optional hosted AI selects the relevant analysis</small><form id="lfAsk" class="fx"><input style="flex:1;width:100%" id="lfQ" maxlength="400" placeholder="Why is output down?" aria-label="Ask about this shift"><button>Ask</button></form><label><input id="exAI" type="checkbox"> Use hosted AI (sends question and simulated metrics)</label><div id="exAnswer" role="status"></div><p role="status" id="lfReply"></p>
 <h3>Activity log</h3><div id="lfLog"></div></article>
 <article><h3>Cost of lost capacity</h3><label>Estimated $ per idle station-hour <input style="width:85px" type="number" id="lfRate" min="0" max="10000" value="60"></label><p id="lfLoss"></p><small>Model assumes 12 units per active station-hour. Avoided cost compares covered minutes with leaving those stations idle.</small></article></div>
+<div class="cols" id="proofLab">
+<article><small>MODEL LAB &nbsp; / &nbsp; NASA C-MAPSS · FD001</small><h3>When should a warning fire?</h3>
+<p>Can ten sensors identify the last 30 cycles of a simulated turbofan engine? I trained a nearest-centroid classifier on 80 engines and held out 20 entire engines for testing.</p>
+<label>Alert threshold <input id="cutoffAT" type="range" min="-5" max="15" step="5" value="0"></label>
+<p id="statsAT" aria-live="polite"></p>
+<div style="background:#dce7ed;border-radius:6px;overflow:hidden"><div id="barAT" style="background:#047967;height:10px"></div></div>
+<small>Share of late-life readings detected</small>
+<p>Replay engine 100 <select id="cycleAT" aria-label="Engine cycle"><option>50</option><option>120</option><option>170</option><option>190</option></select></p><p id="scoreAT"></p>
+<small>Scores are distances on a linear scale. A higher threshold reduces false alarms but misses more late-life readings. Adjacent readings are correlated. This benchmark is separate from the simulated robot wear rules.</small>
+<p><a href="/train.py" download>Training script</a> · <a href="https://github.com/DemetraAS/C-MAPSS/blob/main/train_FD001.txt" target="_blank" rel="noopener">Source data ↗</a></p></article>
+<article><small>EXECUTIVE BRIEF &nbsp; / &nbsp; 01</small><h3>What is 15 minutes worth?</h3><p>In a 30-minute scenario, immediate relief beats repair by $22. Delay relief by 15 minutes and repair wins by $2.</p><a href="/ATLAS-Case.pdf" download>Download the business case (PDF)</a>
+<hr><h3>Test the demo</h3><p>Can you explain why repairing a station can leave output unchanged? Start the guided demo, then find the alert threshold that catches 532 late-life readings.</p>
+<button id="trialAT">Start timed review</button><p id="trialMsg" role="status"></p><small>Self-guided test · stays in this tab. No personal data collected.</small>
+<p><a href="https://github.com/tonymartino700-oss/atlas-operations-lab" target="_blank" rel="noopener">Inspect source and tests ↗</a></p></article></div>
 <div id="field" class="cols"><article><small>01 &nbsp; / &nbsp; AUTOMOTIVE ASSEMBLY</small><h3>BMW · Catch a conveyor fault early</h3>
 <p>BMW reports that early fault detection at Regensburg prevents over 500 minutes of assembly disruption per year. Maintenance teams use advance notice to plan interventions.</p>
 <a target="_blank" rel="noopener" href="https://newsroom.bmwgroup.com/global/smart-maintenance-using-artificial-intelligence">BMW Group report ↗</a>
@@ -364,7 +378,7 @@ body:has(#liveOps:not([hidden])) #sections button{font-size:13px;padding:7px 10p
 <p><b>Constraints.</b> Moving operators within their zone is immediate and costs no extra labor. Maintenance can restore up to six additional stations in parallel at $80 each. Other failures persist through shift end. Regular wages are sunk costs. No overtime or cross-zone transfers.</p>
 <p><b>Decision rule.</b> Test every feasible combination. Choose the cheapest plan meeting target, breaking ties by output. If none succeeds, maximize output, minimize cost and escalate. The comparison shows representative plans. The protected option tests one extra hour, capped at four. Approving freezes the projection, without claiming repairs have finished.</p>
 <p><b>Validation before deployment.</b> Compare forecasts with held-out shift logs, measure absolute error and missed shortfalls, and verify operator qualifications and repair estimates with a lead. Correlated failures, setup delays and variable acceptance rates can erase a small margin. The recovery planner uses explicit arithmetic, without a live AI service or employer data.</p></details>
-<details><summary>Verify the simulation · Run local self-checks</summary><p>Checks use synthetic fixtures and never change the shift or contact a server.</p><button onclick="selfCheck()">Run checks</button><p id=checkResult aria-live=polite style="white-space:pre-line"></p></details><footer>ATLAS v0.15 &nbsp; · &nbsp; Antonio Martino &nbsp; · &nbsp; Synthetic data only &nbsp; · &nbsp; Simulation · Local history when available</footer></main>
+<details><summary>Verify the simulation · Run local self-checks</summary><p>Checks use synthetic fixtures and never change the shift or contact a server.</p><button onclick="selfCheck()">Run checks</button><p id=checkResult aria-live=polite style="white-space:pre-line"></p></details><footer>ATLAS v0.16 &nbsp; · &nbsp; Antonio Martino &nbsp; · &nbsp; Synthetic data only &nbsp; · &nbsp; Simulation · Local history when available</footer></main>
 <script>
 const $=id=>document.getElementById(id), zones=['Grasp','Assembly','Sorting','Packing','Mobility'],fmt=n=>n.toLocaleString('en-US');
 $('area').innerHTML=zones.map((z,i)=>'<option value="'+i+'">'+z+'</option>').join('');
@@ -1618,11 +1632,13 @@ enableLedger();setup();modelPanel();outage();function liveFloor(){
  const v=[[a,b,h],[a+w,b,h],[a+w,b+d,h],[a,b+d,h]],u=v.map(([x,y,z])=>[x,y,z+t])
  path(side,v[1],v[2],u[2],u[1]);path(front,v[2],v[3],u[3],u[2]);path(top,...u)}
  for(let j=-360;j<=360;j+=30){line([j,-225,0],[j,240,0],.7,'#80d8f21e');line([-300,j,0],[300,j,0],.7,'#80d8f21e')}
+ for(let x=-240;x<=240;x+=60){box(x,-153,0,4,4,108,'#94adb8','#416071');line([x,-150,0],[x,-150,108],1,'#83d4de')}
+ for(let y of [20,102])line([-238,-150,y],[240,-150,y],3,'#567782')
  for(let side of [-1,1]){
  const a=side*147
  for(let b of [-112,2,116])for(let delta of [-31,25])box(a+delta,b,0,7,8,38,'#566e82')
  box(a-41,-138,36,82,276,10,'#122735','#58758a')
- for(let j=0;j<23;j++){let y=-135+j*12+(running?phase*12%12:0);box(a-37,y,46,74,8,3,'#728b9b','#304759')}
+ for(let j=0;j<23;j++){let y=-135+j*12+(running?phase*178%12:0);box(a-37,y,46,74,8,3,'#728b9b','#304759')}
  for(let dx of [-41,37])box(a+dx,-138,46,4,276,6,'#bbcfd8')
  box(a-40,130,42,78,4,3,accent,accent)
  }
@@ -1641,8 +1657,16 @@ enableLedger();setup();modelPanel();outage();function liveFloor(){
  link(root,elbow,31);link(elbow,wrist,22);joint(root,24);joint(elbow,20);joint(wrist,14)
  line(wrist,[a,b,z],10,'#abbfcc');box(a-23,b-8,z-4,46,16,8,'#9bb3c4')
  if(t>=.08&&t<=.42)box(a-17,b-16,z-29,34,32,18,'#dcebf0','#7b98a9')
- for(let dx of [-21,18])box(a+dx,b-6,z-23,4,12,20,'#ccd8da','#648099')
+ for(let dx of (t>=.08&&t<=.42?[-21,17]:[-27,23]))box(a+dx,b-6,z-23,4,12,20,'#ccd8da','#648099')
  box(-46,-61,10,5,5,86,'#778799');box(-49,-64,96,11,11,15,accent,accent)
+ if(g.createLinearGradient&&typeof document.visibilityState==='string'){
+ const [rx,ry]=P(root),[ex,ey]=P(elbow),[wx,wy]=P(wrist)
+ g.beginPath();g.moveTo(rx-12,ry);g.bezierCurveTo(rx-52,ry-60,ex-35,ey-42,ex,ey-22);g.quadraticCurveTo((ex+wx)/2,Math.min(ey,wy)-36,wx,wy-12)
+ for(let [w,col] of [[5,'#081c28'],[1,'#8296a8']]){g.lineWidth=w;g.strokeStyle=col;g.stroke()}
+ for(let [u,v,r] of [[rx,ry,19],[ex,ey,15],[wx,wy,9]]){
+ for(let k=0;k<6;k++){g.fillStyle='#1c3345';g.beginPath();g.arc(u+r*Math.cos(k*Math.PI/3),v+r*Math.sin(k*Math.PI/3),1.4,0,7);g.fill()}}
+ g.font='bold 10px monospace';g.fillStyle=accent;g.fillText(running?'AUTO  /  TRANSFER':'HOLD  /  CHECK CELL',20,303);g.fillStyle='#b5deea';g.fillText('AXIS 01   '+Math.round(Math.atan2(a,b+17)*180/Math.PI)+'°',460,303)
+ }
  g.restore()
  }
  function frame(t){if(page==='liveOps'&&!document.hidden&&!stop&&t-lastFrame>40){phase+=Math.min(80,t-lastFrame)/5000;lastFrame=t;machine()}requestAnimationFrame(frame)}
@@ -1653,7 +1677,7 @@ enableLedger();setup();modelPanel();outage();function liveFloor(){
  ['One cell, two blockers.','S004 has a fault. Its operator is away, so S003 is idle too. Both stations normally produce 12 units per hour each.','Repair S004 →'],
  ['Repaired, still idle.','The repair cleared the fault. Neither station can run without coverage. Assign a qualified operator from the same project.','Assign relief →'],
  ['24 units/hour restored.','Both stations can run. With 30 minutes remaining, that recovers 12 units and one station-hour of capacity. This example assumes immediate repairs and full relief productivity.','Return to live lab →']]
- function tour(n){step=n;$('storyTag').textContent=n?'GUIDED EXAMPLE / 0'+n+' OF 03':'ROBOTICS OPERATIONS / SIMULATION'
+ function tour(n){if(n===3&&trialStart){reviewed=true;scenes[3][2]='Continue to threshold test →'}if(n===0&&trialStart&&reviewed){$('proofLab').scrollIntoView();scenes[3][2]='Return to live lab →'}step=n;$('storyTag').textContent=n?'GUIDED EXAMPLE / 0'+n+' OF 03':'ROBOTICS OPERATIONS / SIMULATION'
  ;['storyTitle','storyCopy','storyNext'].forEach((k,j)=>$(k).textContent=scenes[n][j]);$('storyExit').textContent=n?'Exit demo':'Industry cases';machine()}
  $('storyNext').onclick=()=>tour((step+1)%4)
  $('storyExit').onclick=()=>step?tour(0):$('field').scrollIntoView({behavior:'smooth'})
@@ -1676,6 +1700,19 @@ enableLedger();setup();modelPanel();outage();function liveFloor(){
  machine()
  }
  $('strategyApply').onclick=()=>options()[0]?.act()
+ let trialStart=0,reviewed=false
+ const modelAT=[[642.97305,3.250746],[1593.964208,.256238],[1414.732739,.201326],[552.815191,-1.966351],[47.718495,6.935897],[520.94327,-2.414033],[8.465354,46.055069],[394.117734,1.05669],[38.707734,-9.253939],[23.223354,-15.736027]]
+ const samplesAT=[[642.47,1584.2,1403.28,553.53,47.31,521.64,8.4159,394,38.88,23.3556],[642.66,1588.09,1407.57,553.76,47.7,520.73,8.4193,394,38.78,23.3422],[642.71,1593.42,1427.68,552.22,48.01,520.06,8.5044,394,38.63,23.1563],[643.12,1594.45,1426.04,551.06,47.99,519.52,8.5162,395,38.42,23.0603]]
+ function judgeAT(){
+ const h=+$('cutoffAT').value,[fp,tp]=[[715,595],[380,573],[168,532],[43,452],[3,320]][(h+5)/5],score=samplesAT[$('cycleAT').selectedIndex].reduce((a,n,k)=>a+(n-modelAT[k][0])*modelAT[k][1],0)
+ $('statsAT').textContent='Threshold '+h+' · '+tp+' of 600 late-life readings flagged · '+(600-tp)+' missed · '+fp+' false alarms across 3,893 earlier readings. Precision '+(100*tp/(tp+fp)).toFixed(1)+'%.'
+ $('barAT').style.width=tp/6+'%'
+ $('scoreAT').textContent='Score '+score.toFixed(1)+' · '+(score>h?'Warning':'No warning')+' · actual remaining cycles: '+(200-Number($('cycleAT').value))
+ if(trialStart&&reviewed&&h===5){$('trialMsg').textContent='Both tasks complete in '+Math.round((Date.now()-trialStart)/1000)+' seconds. Was it clear why the repair alone failed?';trialStart=0;$('trialAT').textContent='Repeat review'}
+ }
+ $('cycleAT').onchange=$('cutoffAT').oninput=judgeAT;judgeAT()
+ $('trialAT').onclick=()=>{trialStart=Date.now();reviewed=false;$('cutoffAT').value=0;judgeAT();$('trialMsg').textContent='Move the threshold until 532 late-life readings are flagged.';tour(1);$('stage').scrollIntoView()}
+ $('jumpAT').onclick=()=>$('proofLab').scrollIntoView()
  let request=0
  async function director(){
  const id=++request,out=x('Answer')
