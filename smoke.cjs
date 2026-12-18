@@ -1,0 +1,98 @@
+// Structural smoke test. No browser, storage, network or visual layout.
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
+const html=fs.readFileSync(__dirname+'/index.html','utf8'),[markup,rest]=html.split('<script>')
+const elements={}
+const ctx=new Proxy({},{get:()=>()=>{}})
+function register(s){
+ for(const m of s.matchAll(/\bid=["']?([\w-]+)/g)){
+ const id=m[1];if(elements[id])continue;
+ elements[id]={style:{},value:0,selectedIndex:0,focus(){},scrollIntoView(){},reset(){},setAttribute(){},getContext:()=>ctx,appendChild(){},append(){},get innerHTML(){return this.html||''},set innerHTML(v){this.html=v;register(v)}}
+ }
+ for(const m of s.matchAll(/on(?:click|input|change|keydown)="([^"]+)"/g))new Function(m[1].replaceAll('&quot;','"'))
+}
+const ids=[...markup.matchAll(/\bid=["']?([\w-]+)/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,"Duplicate markup IDs")
+register(markup)
+for(const [id,v] of Object.entries({lfLimit:5,lfRate:60,risk:50,loss:40,count:12,hours:2,area:0,goal:5900,angle:34,absent:12}))elements[id].value=v
+const document={documentElement:{dataset:{}},createElement:()=>({setAttribute(){}}),getElementById:id=>elements[id]||null}
+const window={scrollTo(){},matchMedia(){return {matches:true}}}
+vm.runInNewContext(rest.split('</script>')[0]+`
+assert.match($('lfMetrics').innerHTML,/110[/]120/)
+assert.match($('strategyText').textContent,/24 units/)
+for(let n=0;n<3;n++)$('storyNext').onclick()
+assert.match($('storyTitle').textContent,/24 units/)
+assert.match($('lfMetrics').innerHTML,/110[/]120/)
+$('storyNext').onclick()
+$('flowBoost').value=50;$('flowBoost').oninput()
+assert.match($('flowResult').textContent,/115 units/)
+$('lfStation').onchange({target:{value:3}})
+$('lfFix').onclick()
+assert.match($('lfMetrics').innerHTML,/110[/]120/)
+$('lfCover').onclick()
+assert.match($('lfMetrics').innerHTML,/112[/]120/)
+for(let j=0;j<5;j++)$('lfStep').onclick()
+assert.ok($('lfLoss').textContent.includes('$40.00 lost'))
+assert.ok($('lfLoss').textContent.includes('$10.00 avoided'))
+assert.match($('lfAlerts').textContent,/OP-002/)
+$('lfShift').selectedIndex=1;$('lfShift').onchange()
+assert.match($('lfClock').textContent,/0 min · 60/)
+assert.ok($('lfLoss').textContent.includes('$0.00 lost'))
+$('lfBreak').onclick()
+$('lfReset').onclick()
+$('lfShift').selectedIndex=0;$('lfShift').onchange()
+assert.ok($('lfLoss').textContent.includes('$40.00 lost'))
+$('lfReset').onclick()
+$('exTicket').value=3
+$('exOwner').value='Controls';$('exOwner').onchange()
+assert.ok($('exBrief').textContent.includes('Controls'))
+$('exClose').onclick()
+assert.ok($('exStatus').textContent.includes('2 open'))
+$('exRole').selectedIndex=2;$('exRole').onchange()
+assert.equal($('lfBreak').disabled,true)
+$('exRole').selectedIndex=0;$('exRole').onchange()
+for(let j=0;j<42;j++)$('lfStep').onclick()
+assert.ok($('exBrief').textContent.includes('Wear threshold'))
+$('exArchive').onclick()
+assert.ok($('exPast').textContent.includes('SHIFT'))
+rvStart();rvStep(1);rvStep(2)
+$('rvM').value=6;$('rvA').value=8;$('rvR').value=6;$('rvFast').checked=true;rvEdit()
+assert.equal($('rvNext').disabled,true)
+$('rvR').value=2;$('rvFast').checked=false;rvEdit();rvStep(3)
+assert.equal(rvModel().best.loss,1440);assert.equal(rvModel().me.quantity,5900)
+rvStep(4);$('rvLate').checked=true;$('rvP').value=40;rvReprice()
+assert.equal(rvModel().me.loss-rvModel().best.loss,290)
+rvOpenTwin();assert.equal(simState().quantity,5890)
+go('review');rvStep(4);$('rvP').value=0;rvReprice();assert.equal(rvModel().best.loss,0)
+rvStep(5);storeReview12();rvStep(6);resume12();assert.equal(rvStage,4);assert.equal(rvPrice,0);assert.equal(rvDelay,true)
+localStorage.setItem(journalKey12,'{"m":"bad"}');assert.equal(savedReview12(),null)
+rvStep(6)
+for(let i=3;i<6;i++){newGame(i);submitGame();assert.ok(locked)}
+newGame(0);assert.ok($("deltaReadout"));assert.equal(picks.length,180);
+for(let l=0;l<3;l++){
+ switchSite(l);for(const p of pages)go(p)
+ assert.ok($('staffResult').innerHTML.includes('staffed'))
+ assert.ok($('cellLegend').textContent.includes('running'))
+ assert.ok($('healthList').innerHTML.includes('Drift'))
+ approve();$('actual').value=3;finish();go('executive')
+ assert.ok($('portfolio').innerHTML.includes('Recent finishes'))
+}
+newGame(0)
+$('mov').value=3;editPlan();assert.equal(pick.m,3);backOne();assert.equal(pick.m,0)
+$('mov').value=6;$('hire').value=8;$('repair').value=2;editPlan()
+submitGame();assert.ok(locked);assert.ok($('compare').innerHTML.includes('100 / 100'))
+assert.equal(picks.length,180);focusBay(1);assert.equal(picks.length,36)
+$('deckPicker').value='1';changeDeck();assert.equal(picks.length,72)
+assert.equal(personal(0).runs,1)
+replayPlan('delay');seek(16);assert.equal(simState().quantity,5890)
+assert.equal(progressAt(simState(),16).units,5890)
+replayPlan('atlas');assert.equal(simState().quantity,5900)
+revise();assert.equal(pick.a,8);assert.equal(pick.r,2)
+walkthrough();for(let k=0;k<6;k++)playFilm(filmStart+k*6000);
+assert.ok(locked);assert.equal(tickQ,16);assert.equal(simState().quantity,5900)
+assert.equal(personal(0).runs,1)
+assert.ok($('compare').innerHTML.includes('Guided example'))
+newGame(1);submitGame();assert.equal(personal(1).score,0)
+replayPlan('atlas');seek(16);assert.equal(simState().quantity,5880);assert.equal(personal(1).score,0)
+newGame(2);submitGame();assert.ok($('compare').innerHTML.includes('$225 more required'))
+arenaMode(false);assert.equal(simState().quantity,output(approved,observed))
+assert.equal(archive.length,3);console.log('Simulation workspaces and three site presets executed in DOM stub')
+`,{localStorage:{getItem(k){return this[k]??null},setItem(k,v){this[k]=v}},document,window,assert,console,setInterval(){},clearInterval(){},performance,requestAnimationFrame(){return 1},cancelAnimationFrame(){}})

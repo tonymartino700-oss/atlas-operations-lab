@@ -1,0 +1,51 @@
+# ATLAS | Robotics Operations Lab
+
+**[Run the live demo](https://atlasopslab.com/)** · Antonio Martino · Robotics operations and workforce planning
+
+What should a shift lead do when a station is down and its operator is away? Repairing the equipment may recover zero output. ATLAS makes that dependency visible and compares actions before the lead commits.
+
+## Start here
+
+Select **Start guided demo** to see a repair, a coverage assignment and the resulting recovery without editing your shift. Then try **Apply next step** on the live simulation. Inspect **Industry cases** for two short exercises based on public reports.
+
+| Decision | How ATLAS evaluates it | What the reviewer can check |
+| --- | --- | --- |
+| Cover an absence or repair a fault | Rank immediately recovered stations and multiply by remaining time | A station blocked twice contributes only one loss |
+| Service equipment | Compare planned service with a later failure | Service duration changes the break-even point |
+| Increase receiving speed | Limit throughput by the slower stage | Faster receiving can shift the bottleneck to packing |
+| Transfer responsibility | Save an incident owner, cause and timed handoff | Reload in the same browser and inspect progress |
+
+## Decisions behind the design
+
+I built ATLAS as an independent portfolio project with AI coding assistance, drawing on my experience moving from robotics operator to operations lead. The demo uses simulated shifts and synthetic operator IDs. It contains no workplace records. Reported company results belong to the linked sources. All ATLAS financial and throughput examples are illustrative.
+
+The optional hosted model selects a type of analysis. The browser ranks actions, calculates units and displays assumptions. The recommendation is a single-step comparison and does not solve a full scheduling problem. A manager chooses whether to apply it.
+
+- [BMW Group, Regensburg maintenance](https://newsroom.bmwgroup.com/global/smart-maintenance-using-artificial-intelligence) inspired the downtime exercise.
+- [Amazon, Sequoia](https://assets.aboutamazon.com/11/d9/f4aaa67e48ed802c0bb4f2908c10/amz-df23-factsheet-final.pdf#page=3) inspired the throughput exercise.
+
+## Two-minute walkthrough
+1. On Live lab choose Day, pause and reset the simulated shift. A fresh run starts with 110 of 120 stations running.
+2. Select S004 from the station list and repair it. It is also missing its operator, so repair alone recovers zero throughput. Assign relief and observe two stations returning to production.
+3. Advance five minutes. At $60 per station-hour, eight idle stations cost $40 and two covered stations avoid $10 of additional loss.
+4. Inspect S008 for wear. Compare immediate service against waiting 40 more running minutes. Assign an incident owner and record a cause only if established.
+5. Save a snapshot or download the handoff. Explore other shifts without affecting the first. Use a separate browser profile for a fresh demo.
+
+## Architecture
+- index.html contains the browser simulation, Canvas projection, IndexedDB snapshots, and independent legacy exercises. A visible live tab advances one minute per ten seconds until minute 480. Reset replaces one shift. Up to twelve handoffs are stored. Browser storage can be cleared, and simultaneous tabs can overwrite one another.
+- netlify/functions/copilot.mjs invokes gateway.mjs with the existing Netlify AI gateway and a conditional Blobs quota reservation. director.mjs validates a bounded snapshot and maps an optional model response to an allowlisted analysis. Calculations stay local. Use synthetic questions only. When unavailable, local keyword analysis remains active.
+- Role selection demonstrates differences in controls. It provides no authentication or server authorization. A production installation would need identity, an audited shared database, calibrated sensors and validated cost assumptions.
+- Schedules use 60 people per shift across 12 projects. A present operator can cover one extra pair in the same project. A fault overrides absence when counting idle capacity. Projection holds present status fixed. The stress test bounds capacity before project constraints. The baseline uses generated 90-day history. Monthly relief value extrapolates the current pace over 30 shifts.
+- Wear grows deterministically while running. Alerts begin at 85%, a ticket opens at 100%, and service is instantaneous. This is a scenario rule, not a trained failure predictor. Manual fault categories use relative weights 19/18/39 from [UCI Robot Execution Failures, LP1](https://archive.ics.uci.edu/ml/machine-learning-databases/robotfailure-mld/robotfailure.data.html), Seabra Lopes and Camarinha-Matos, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The sample is not a plant failure rate.
+
+## Development
+Use Node 22+ and run the following from the repository root.
+
+```sh
+node --test test.mjs
+node smoke.cjs
+npm install
+npm run build
+```
+
+The Node suite mocks provider replies. The smoke test uses a DOM stub. Neither validates a browser layout. For local viewing serve the directory on localhost or open index.html in a browser. For hosted AI deploy with netlify.toml and Netlify AI Gateway configured, and update the exact origin allowlist in gateway.mjs if the domain changes. Never include credentials in browser code or a deployment ZIP.
