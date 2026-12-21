@@ -1,6 +1,7 @@
 // Structural smoke test. No browser, storage, network or visual layout.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
-const html=fs.readFileSync(__dirname+'/index.html','utf8'),[markup,rest]=html.split('<script>')
+const html=fs.readFileSync(__dirname+'/index.html','utf8'),markup=html.split('<script')[0]
+const rest=Array.from(html.matchAll(/<script src="[/]([a-z]+[.]js)"/g),m=>fs.readFileSync(__dirname+'/public/'+m[1],'utf8')).join('\n')
 const elements={}
 const ctx=new Proxy({},{get:()=>()=>{}})
 function register(s){
@@ -53,6 +54,7 @@ for(let j=0;j<42;j++)$('lfStep').onclick()
 assert.ok($('exBrief').textContent.includes('Wear threshold'))
 $('exArchive').onclick()
 assert.ok($('exPast').textContent.includes('SHIFT'))
+$("dcReset").onclick();assert.match($("dcPick").textContent,/Repair packing.*32/);$("dcCap").value=72;$("dcCap").oninput();assert.match($("dcPick").textContent,/Wait/);$("dcReset").onclick()
 rvStart();rvStep(1);rvStep(2)
 $('rvM').value=6;$('rvA').value=8;$('rvR').value=6;$('rvFast').checked=true;rvEdit()
 assert.equal($('rvNext').disabled,true)

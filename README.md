@@ -34,7 +34,7 @@ The optional hosted model selects a type of analysis. The browser ranks actions,
 5. Save a snapshot or download the handoff. Explore other shifts without affecting the first. Use a separate browser profile for a fresh demo.
 
 ## Architecture
-- index.html contains the browser simulation, Canvas projection, IndexedDB snapshots, and independent legacy exercises. A visible live tab advances one minute per ten seconds until minute 480. Reset replaces one shift. Up to twelve handoffs are stored. Browser storage can be cleared, and simultaneous tabs can overwrite one another.
+- index.html loads browser scripts from public. The operations, render, challenges, review and floor scripts implement the browser simulation, Canvas projection, IndexedDB snapshots, and independent legacy exercises. A visible live tab advances one minute per ten seconds until minute 480. Reset replaces one shift. Up to twelve handoffs are stored. Browser storage can be cleared, and simultaneous tabs can overwrite one another.
 - netlify/functions/copilot.mjs invokes gateway.mjs with the existing Netlify AI gateway and a conditional Blobs quota reservation. director.mjs validates a bounded snapshot and maps an optional model response to an allowlisted analysis. Calculations stay local. Use synthetic questions only. When unavailable, local keyword analysis remains active.
 - Role selection demonstrates differences in controls. It provides no authentication or server authorization. A production installation would need identity, an audited shared database, calibrated sensors and validated cost assumptions.
 - Schedules use 60 people per shift across 12 projects. A present operator can cover one extra pair in the same project. A fault overrides absence when counting idle capacity. Projection holds present status fixed. The stress test bounds capacity before project constraints. The baseline uses generated 90-day history. Monthly relief value extrapolates the current pace over 30 shifts.
@@ -50,7 +50,7 @@ npm install
 npm run build
 ```
 
-The Node suite mocks provider replies. The smoke test uses a DOM stub. Neither validates a browser layout. For local viewing serve the directory on localhost or open index.html in a browser. For hosted AI deploy with netlify.toml and Netlify AI Gateway configured, and update the exact origin allowlist in gateway.mjs if the domain changes. Never include credentials in browser code or a deployment ZIP.
+The Node suite mocks provider replies. The smoke test uses a DOM stub. Neither validates a browser layout. For local viewing serve the directory on localhost with public as the static assets root using Vite. For hosted AI deploy with netlify.toml and Netlify AI Gateway configured, and update the exact origin allowlist in gateway.mjs if the domain changes. Never include credentials in browser code or a deployment ZIP.
 
 ## Model validation
 
@@ -61,3 +61,21 @@ Download train_FD001.txt from the source listed in the script. Run `python3 publ
 ## Usability protocol
 
 Start the timed review in Model lab. Follow the repair and relief sequence, then adjust the threshold until 532 late readings are caught. Record completion time, navigation errors and whether the reviewer can explain the two blockers. The timer runs locally. Human feedback has not yet been collected.
+
+## Decision Lab · v0.17
+
+[Watch the 60-second walkthrough](https://atlasopslab.com/ATLAS-60.webm) · [Benchmark data](public/benchmark.csv)
+
+The one-hour Decision Lab compares wait, cover receiving and repair packing. All stages must process every shipment. No intermediate inventory is assumed. At 8 receiving and 6 packing stations, packing limits output to 72 units per hour. A ten-minute repair restores ten units over the remaining 50 minutes. At $4 contribution per unit and $8 cost, that yields $32. When dispatch caps throughput at 72, waiting wins. This separate example has a different time horizon from the 30-minute PDF.
+
+The planner ranks three deterministic counterfactuals. The optional hosted assistant maps natural-language questions to analyses. It never changes a staffing decision. The browser computes the answer, including sensitivity to another 15 minutes of delay.
+
+Run `node study.mjs` to regenerate the CSV. Receiving and packing each range from 6 to 9 stations. Relief arrives in 0, 15, 30 or 45 minutes. Dispatch permits 84, 96, 108 or 120 shipments per hour. Each combination gets equal weight. An independent minute-step implementation checks all 768 action values. Across 256 cases the planner beat always assigning relief in 176, tying in 80. Mean gain was $16.875 per simulated hour. The baseline is one of the options, so the planner cannot underperform it under perfect information. This benchmark does not measure actual savings or human decision quality.
+
+### Code map
+
+- public/flow.js implements the planning equations. public/decision.js binds controls and explains alternatives.
+- public/operations.js and public/render.js handle the original simulation and graphics.
+- public/challenges.js and public/review.js implement decision exercises and review.
+- public/floor.js coordinates shift state, the animated cell, the classifier and the assistant.
+- Run npm test for the model gateway, dashboard smoke checks and benchmark. Use npm install and npx vite for local viewing.
