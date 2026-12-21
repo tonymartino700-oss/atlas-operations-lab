@@ -1,416 +1,93 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta property="og:image" content="https://atlasopslab.com/ATLAS.png"><meta property="og:title" content="ATLAS | Robotics Operations Lab"><title>ATLAS · Robotics Operations Lab | Antonio Martino</title><meta name="description" content="Run a simulated robotics shift, compare 812 staffing and repair responses, and test the cost of delays."><meta name=robots content="noindex,nofollow"><meta name=referrer content=no-referrer>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATLAS | One crew, one hour · Antonio Martino</title>
+<meta name="description" content="Choose where to send a robotics crew. Compare staffing, repairs and waiting under changing dispatch limits in Antonio Martino’s interactive operations case study.">
+<meta property="og:image" content="https://atlasopslab.com/ATLAS.png">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#eff3f6;color:#13253a;font:15px/1.5 system-ui}main,nav{max-width:1250px;margin:auto;padding:0 4%}header{background:#102238;color:white}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{height:68px}strong{letter-spacing:4px;font-size:20px}strong:before{content:'◢ ';color:#50dfbe}small,label,summary{font-size:13px;font-weight:600}nav small{color:#a7c1d4}h1,h2,p{margin:0}h1{font-size:clamp(27px,4vw,38px);letter-spacing:-1.6px}h2{font-size:18px;letter-spacing:-.4px}p,footer{color:#53697e;font-size:14px}main{padding-block:30px}.grid{display:grid;gap:16px;margin-top:19px;grid-template-columns:repeat(4,1fr)}article,details{background:white;border:1px solid #dbe3ea;border-radius:15px;padding:20px;box-shadow:0 3px 6px #15335504}.split{grid-template-columns:1.42fr 1fr}.num{font-size:32px;letter-spacing:-1px;font-weight:680;font-variant-numeric:tabular-nums}.good{color:#00745f}.bad{color:#bb411e}button,select,input{font:inherit;color:inherit;border:1px solid #ccd7df;border-radius:8px;background:white;padding:10px;cursor:pointer}button{font-weight:620;font-size:14px}button:hover,button:focus-visible{outline:2px solid #2ebda6}.primary{background:#123956;color:white;border:none;padding:13px 20px}.zone{display:grid;grid-template-columns:95px 1fr;align-items:center;border-top:1px solid #e6edf2;padding:14px 0}.cells{display:grid;grid-template-columns:repeat(18,1fr);gap:4px}.cells button{padding:0;aspect-ratio:1;border:none;border-radius:4px;background:#139c86}.cells .idle{background:#dae3ed}.cells .fail{background:repeating-linear-gradient(45deg,#cd4829 0 4px,#ef7655 4px 7px)}.cells .fix{background:#5478df}.legend{font-size:12px;margin:16px 0}.note{padding:14px;border-radius:10px;background:#eff5fa;font-size:14px;margin:14px 0}.plan{width:100%;text-align:left;margin:5px 0;padding:12px}.selected{border-color:#038877;background:#edfbf7;box-shadow:0 0 0 1px #038877}.tag{font:600 11px monospace;letter-spacing:1.4px;text-transform:uppercase;color:#00745f}.track{height:8px;background:#e9eff3;border-radius:4px;margin:7px 0 14px;overflow:hidden}.track div{height:100%;background:#158e80}details,footer{margin-top:17px}summary{cursor:pointer}input{width:95px}label{display:grid;gap:5px}details p{margin:12px 0}footer{font-size:12px}#status{font-size:13px} @media(max-width:880px){.grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}article{padding:14px}.num{font-size:26px}.zone{grid-template-columns:81px 1fr}.cells{grid-template-columns:repeat(12,1fr);gap:3px}nav small{font-size:11px}.grid{gap:9px}}
-
-body{background:#edf1f6}header{background:#091829}main{padding-top:20px}article,details{box-shadow:0 3px 14px #0f263909}article{min-width:0}#hero{background:radial-gradient(ellipse at 100% 0,#174d60,transparent 66%),#102238;color:white;padding:26px;border-radius:18px}#hero p{color:#c7d7e6;max-width:650px}#hero .tag{color:#69ebca}#hero button{background:#193549;color:white;border-color:#527183}#hero .primary{background:#64e6c6;color:#092d35}.cells button{border-radius:3px;min-height:11px}.cells .run{box-shadow:inset 0 -3px #0002}.primary{background:#103e50}.num{font-size:clamp(24px,3vw,34px)}.selected{background:#def8f0}#bars svg{width:100%;display:block}#brief{margin-top:16px;background:#102238;color:white}#brief p{color:#d4e2ef}#brief .tag{color:#74edcc}#brief button{background:#66ebc9;border:0;color:#102238}#brief select{background:#16384d;color:white}#options .note{border-left:3px solid #168573}#options button{white-space:normal}.plan{margin:4px 0}button{transition:background .15s}summary{font-size:15px}#floor{margin-bottom:8px}#model p{margin:9px 0}#model{border-top:4px solid #13836d}#kpi article{padding-block:15px}#kpi article:first-child{background:#132c41;color:white}#kpi article:first-child p{color:#ccdeed}.pill{font-size:12px;border:1px solid #557187;padding:5px 11px;border-radius:22px;color:#a2fadc} @media(max-width:620px){#hero{padding:18px}.pill{display:none}.zone{grid-template-columns:78px 1fr}.cells button{min-height:14px}#kpi article{padding:12px}#options .row{gap:4px}nav{height:56px}}
-
-#steps{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:17px}
-#steps span{padding:8px 0;border-top:3px solid #c7d3df;font-size:13px;font-weight:650;color:#516578}
-#steps .active{border-color:#008573;color:#026859}
-#promptLine{margin-bottom:15px;color:#243b51}
-#assistant,#replay{margin-top:16px}#assistant{border-left:5px solid #078779}
-#topics button{font-size:13px;margin:4px 0;padding:8px}#ask{display:flex;gap:8px;margin:10px 0}#query{width:auto;min-width:0;flex:1;cursor:text}
-#reply,#result{color:#103e50;font-size:16px;line-height:1.6}
-#records{white-space:pre-line;line-height:2}progress{width:100%;accent-color:#0c8574;height:20px}
-#clock{font:700 24px monospace}#cases{margin-bottom:14px}#cases button{font-size:13px;padding:7px 10px}
-@media(max-width:550px){#steps span{font-size:11px}#cases{gap:5px}#cases button{font-size:12px}#ask button{padding:9px}}
-
-body{background:#e9eff3}header{border-bottom:1px solid #233b50}main{max-width:1400px}nav{max-width:1400px}
-#hero{background:linear-gradient(115deg,#0b1d31,#13364b);border-radius:15px;padding:25px}
-#hero h1{line-height:1.18;margin:9px 0}#hero p{color:#dae6ee}
-#cases button[aria-pressed=true]{background:#10364b;color:white}
-#brief{padding:15px 22px}#kpi .num{letter-spacing:-.04em}
-#room{background:radial-gradient(ellipse at center,#203f58,#0a1c30);border-radius:12px;color:white;overflow:hidden}
-#room svg{width:100%;display:block;max-height:385px}#room g[role=button]{cursor:pointer}
-#room g[role=button]:hover,#room g[role=button]:focus{filter:brightness(1.8);outline:1px solid white}
-#room .row{padding:12px 15px;color:#bcdfed}
-#room button{border:1px solid #456b83;color:#c6f6eb;background:#14334a;font-size:12px;padding:6px}
-#floor[hidden],#room[hidden]{display:none}
-#inspect{margin-top:10px}#econ{margin-top:16px}#econ input{width:100%;accent-color:#007866}
-#econ label{display:block;margin:15px 0}#econ output{float:right;color:#006659}
-#money{background:#edf6f5;border-radius:12px;padding:18px}
-#money p{color:#2f5360}#money h2{margin-bottom:10px}
-#econ .grid{margin:0}#econ summary{margin-top:5px}#econ details{box-shadow:none}
-#money .track{background:#cddfde}#money .track div{transition:width .2s}
-@media(max-width:600px){#hero h1{font-size:26px}#cases small{width:100%}#cases{justify-content:start}#cases button{flex:1}#steps{gap:8px}.split{display:block}.split>article+article{margin-top:14px}#room svg{min-height:190px}#econ .grid{display:block}}
-#frontier{margin-top:24px}table{width:100%;text-align:right;border-collapse:collapse;font-size:14px;white-space:nowrap;margin-top:14px;font-variant-numeric:tabular-nums}td,th{padding:7px 12px;border-bottom:1px solid #dbe5eb}th{color:#506277;font-size:13px}td:first-child,th:first-child{text-align:left}.winner{background:#dcf7ef;font-weight:700}td button{font-size:12px;padding:5px 10px}button:disabled{opacity:.45;cursor:not-allowed}#ledger input{cursor:text}#auth{margin-top:14px}[hidden]{display:none!important}body{background:#eef2f7;color:#10253b}main{padding-top:14px}header{background:#08192a}
-.topbar{padding:0 0 14px;margin-bottom:16px;border-bottom:1px solid #cad6e1}
-#sections{display:flex;gap:3px;overflow:auto;max-width:100%;scrollbar-width:thin}
-#sections button{white-space:nowrap;border:0;background:transparent;color:#405670;font-size:13px;padding:11px}
-#sections button[aria-current=page]{color:white;background:#11344d}
-.topbar select,.topbar button{font-size:13px}
-.band{background:linear-gradient(120deg,#0a1e34,#145166);color:white;border-radius:16px;padding:26px}
-.band p{color:#d4edf1;max-width:78ch}.band small{letter-spacing:2px;color:#7fe4d4}
-section>article{margin-top:16px}
-dialog{width:min(92%,580px);border:none;background:white;color:#10253b;border-radius:20px;padding:25px}
-dialog::backdrop{background:#08192ac9}dialog li,dialog p{margin:12px 0}dialog h2{font-size:25px}
-#scene{width:100%;display:block;margin:16px 0;border-radius:14px;background:#091f33;touch-action:pan-y}
-input[type=range]{width:160px;accent-color:#007860}
-#checklist label{padding:12px 0;display:flex;gap:10px;border-bottom:1px solid #eff3f6}input[type=checkbox]{width:17px}
-#transcript{max-height:360px;overflow:auto;white-space:pre-wrap}
-#transcript div{padding:12px;background:#f0f6f9;margin:8px 0;border-radius:12px;overflow-wrap:anywhere}
-#transcript div:nth-child(odd){background:#154359;color:white;margin-left:10%}
-#portfolio td,#healthList td{text-align:left}.scroll{overflow:auto;max-height:480px}
-.scroll th{text-align:left;background:#eff4f7;position:sticky;top:0}.scroll td{text-align:left}
-@media(max-width:700px){.band{padding:19px}#sections{display:grid;grid-template-columns:repeat(3,1fr);width:100%}#sections button{font-size:12px;padding:10px 3px}.topbar .row{width:100%}nav small{font-size:10px}}
-@media print{header,.topbar,button,footer,#ledger,#prior,details,input{display:none!important}body,article,.band{color:black!important;background:white!important;box-shadow:none!important}.band p,.band small{color:black}.scroll{max-height:none;overflow:visible}main{padding:0}tr{break-inside:avoid}}
-.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;z-index:4;background:white;color:#10253b;padding:10px}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #2a84cb;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}@media(max-width:920px){#sections{display:grid;grid-template-columns:repeat(3,1fr);width:100%}#sections button:last-child{grid-column:span 3}}#readings h2{margin-top:16px}#reliability .num{font-size:24px}header strong{display:inline-flex;align-items:center;gap:9px}header strong:before{display:none}header strong svg{width:34px;height:34px}
-#sections{flex-wrap:wrap}#sections button{padding:10px 8px}#sections button:last-child{grid-column:auto}
-.splash,.deck{background:radial-gradient(ellipse at 77% 42%,#173e51,#081928 69%);color:white;border-radius:21px;overflow:hidden}
-.splash{display:grid;grid-template-columns:1fr 1fr;align-items:center}.invite{padding:clamp(24px,4vw,56px);padding-right:8px}
-.mono{font:600 11px/1.6 ui-monospace,monospace;color:#74f2ce;letter-spacing:1.6px}
-.splash h1{font:720 clamp(37px,4.7vw,68px)/1.04 system-ui;letter-spacing:-.055em;margin:23px 0}
-.splash p,.deck p{color:#c0d5e2;line-height:1.6}.splash p{font-size:16px;margin-bottom:24px;max-width:44ch}
-.splash button,.deck button,.deck select{background:#16354a;color:#e6f3fa;border:1px solid #36576c;border-radius:9px}
-.splash .launch,.deck button.launch,.deck button[aria-pressed=true]{background:#69efc9;color:#072d33;border-color:#69efc9;font-weight:750}
-.launch{padding:13px 16px}.splash .film{background:none;border:none;padding:15px 0;color:#91decf;font-size:13px}
-.poster{min-width:0;text-align:center;padding:10px 0 23px}.poster canvas,#world{width:100%;display:block}.poster .mono{font-size:10px}
-.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}.proof article{display:flex;flex-direction:column;gap:10px}.proof button{margin-top:auto;align-self:start}
-.flow{display:flex;align-items:center;gap:10px;margin:15px 0}.flow div{background:#e9f4f3;padding:15px;border-radius:9px;flex:1;font-weight:700}.flow small{display:block;color:#466174;font-weight:450}
-.deck{padding:22px}.deck .mast{border-bottom:1px solid #335065;padding-bottom:14px}.headline{margin:18px 0}.deck button,.deck select{font-size:13px;padding:8px 11px}
-#stadium{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(290px,1fr);gap:16px}.mapwrap,.planbox{border:1px solid #345267;border-radius:14px;background:#0d2435;min-width:0;overflow:hidden}
-.mapwrap{display:flex;flex-direction:column;justify-content:space-between}.planbox{padding:18px}.cockpit,.tools,.readout{padding:10px 12px;gap:6px}.tools{justify-content:flex-start}.tools select,.tools button,.cockpit button{padding:6px 8px;font-size:12px}
-#world{touch-action:pan-y;cursor:grab;background:radial-gradient(#16394b,#081b2a)}
-#keyTwin{padding:8px 13px;color:#d5e7ef;font-size:12px}.readout{border-top:1px solid #355266;font-size:12px;color:#bcd5e2}
-#choices label{display:block;margin:13px 0;color:#d9e9ef}#choices input[type=range],#scrub{display:block;width:100%;padding:0;accent-color:#60edc5;margin:9px 0}
-#choices output{float:right;color:#70f4ce}#choices .fast{display:flex;align-items:center}#choices .fast input{width:17px}#choices p{font-size:12px}
-#mainButtons button{margin:9px 5px 0 0}#mainButtons .launch{width:100%;padding:12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair b{display:block;font-size:23px}.pair small{font-size:11px;color:#b0c8d7;text-transform:uppercase}.timeline{margin-top:14px}#scrub{flex:1;min-width:80px}#timeLabel{font:600 14px monospace}
-#demoText{border-left:3px solid #6aecca;padding:10px 16px;background:#19394a;margin-bottom:15px}
-#compare p{margin:10px 0}#compare h2{font-size:23px}#compare button{margin:4px}
-@media(max-width:960px){.splash,#stadium{grid-template-columns:1fr}.poster{max-width:440px;margin:auto}.invite{padding:26px}.proof{grid-template-columns:1fr}.deck{padding:12px}.flow{flex-direction:column;align-items:stretch}.flow span{display:none}.deck .mast .row{gap:4px}.deck button,.deck select{font-size:12px;padding:8px}.tools select{max-width:100px}.splash h1{font-size:42px}#sections{display:grid;grid-template-columns:repeat(3,1fr)}}
-#caseCards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:15px 0 26px}
-.startCard{display:flex;flex-direction:column;gap:7px;text-align:left;padding:20px;color:#122941;border:1px solid #d0dfea;border-radius:15px;box-shadow:0 4px 14px #17334c06}
-.startCard b{font-size:20px;letter-spacing:-.6px}.startCard span:not(.eyeline){font-size:13px;color:#52667b;font-weight:450}
-.startCard strong{letter-spacing:normal;color:#047460;font-size:13px;margin-top:9px}.startCard strong:before{display:none}
-.eyeline{font:600 11px ui-monospace,monospace;color:#00755b;letter-spacing:1px}
-.caseHeader{margin-top:26px}.caseHeader small{color:#4e687e}
-#pace{background:#0b2030;border:1px solid #294659;border-radius:11px;padding:10px 13px;font-size:13px;margin-top:13px}#pace svg{display:block;width:100%;max-height:128px}#pace p,#pace small{font-size:12px}
-#coach{font-size:13px;padding:12px 0 0}#coach p{font-size:12px;margin:5px 0}#coach details{background:#15354a;color:white;padding:8px;border:0;margin:0;flex:1}
-#coach .row{gap:6px;margin-top:8px}#coach summary{font-size:12px}#coach button{font-size:12px}
-.budgetTrack{height:6px;background:#28455b;border-radius:6px;overflow:hidden}#spent{height:100%}
-.stressBox{background:#eaf5f1;padding:18px;border-radius:12px;margin-top:16px}
-#returnPlan{margin-top:14px;color:#c8e0ec;font-size:13px}#returnPlan button{margin:5px 3px}
-#world{height:auto}#stadium .mapwrap{justify-content:flex-start}#stadium .readout{margin-top:auto}
-@media(min-width:961px){.planbox{padding:15px}#choices label{margin:10px 0}.deck{padding:18px}}
-@media(max-width:960px){#caseCards{grid-template-columns:1fr}.startCard{padding:14px}.startCard strong{margin-top:0}.deck input[type=range]{min-height:25px}.tools button{min-width:33px;min-height:33px}}
-@media print{#arena .deck,.topbar,#rules,#compare button{display:none!important}#compare{border:0}#compare .scroll{overflow:visible}#compare td{white-space:normal}}
-.poster{position:relative}.indicator{display:flex;position:absolute;top:9%;right:8%;background:#081927f2;border:1px solid #3e5a70;border-radius:10px;box-shadow:0 10px 28px #05192745;padding:10px 14px;align-items:center;gap:15px;font-size:13px}.indicator span{font:600 10px monospace;color:#ffad88;letter-spacing:1px}
-#compare .scroll{border:1px solid #d8e2e9;border-radius:11px;margin-bottom:12px}#compare table{margin:0}#compare td:first-child{font-weight:650}#compare tr:last-child{font-weight:750;background:#e8f7f2}#compare td{padding:12px}
-@media(max-width:650px){#compare td,#compare th{white-space:normal;font-size:12px;padding:9px 5px}#compare table{table-layout:fixed}#compare td{overflow-wrap:anywhere}.poster{width:100%}.splash .invite{padding-bottom:0}.splash .indicator{top:4%}.tools select{max-width:87px}.readout small{font-size:11px}}
-.impactGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.impactGrid div{padding:16px;background:#eff5f8;border-radius:12px}.impactGrid b{display:block;font-size:25px;overflow-wrap:anywhere}#minuteBars{height:145px;background:#f2f6fa;display:grid;grid-template-columns:repeat(60,1fr);gap:2px;align-items:end}#impact article{margin-top:16px}#impact input{max-width:130px}#minuteBars i{border-radius:3px 3px 0 0}@media(max-width:500px){.impactGrid{grid-template-columns:1fr 1fr}.impactGrid b{font-size:19px}#minuteBars{gap:1px}}#review{padding-bottom:28px}#review>.rvTop .mono{color:#116955}#review .rvBrief input[type=checkbox]{width:18px;height:18px;vertical-align:middle}#review .rvBrief label{line-height:1.7}#rvTools button,#risk12 button{background:#fff;color:#11334d}#review .rvDark #risk12 summary{color:#12334c}#saved12{margin-top:16px}
-.rvTop,.rvActions,#rvStats{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-#rvRail{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:18px 0}
-#rvRail span{padding:9px 0;border-top:3px solid #c8d4e0;color:#526378;font-weight:650;font-size:13px}
-#rvRail .past{border-color:#0e826c;color:#096a56}
-#rvRail [aria-current=step]{border-color:#102941;color:#102941}
-.rvLayout{display:grid;grid-template-columns:1fr 1.03fr;border-radius:22px;overflow:hidden;background:white;box-shadow:0 15px 50px #13253a0e}
-.rvLayout>div{padding:clamp(18px,3vw,40px);min-width:0}
-.rvBrief h1{font-size:clamp(30px,3.2vw,48px);line-height:1.05;letter-spacing:-.045em;margin:14px 0 20px;outline:none}
-.rvBrief small{color:#08715e;font-weight:750;letter-spacing:.09em}
-#rvBody p{color:#405671;font-size:16px}
-.rvActions{margin-top:24px}
-#review button{min-height:44px}
-#review .launch{background:#086c5b;color:white;border:0}
-.rvDark{color:white;background:radial-gradient(ellipse at 90% 10%,#15465a,#0a1c30 70%)}
-.rvDark .rvTop{font:600 14px ui-monospace,monospace;color:#71edce}
-#rvMap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:22px 0}
-#rvMap div{font-size:12px;min-width:0}
-#rvMap span{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:6px}
-#rvMap i{aspect-ratio:1;border-radius:25%;max-height:20px}
-#rvKey,#rvTools{font-size:13px;color:#c1d1df}
-#rvStats{margin:19px 0;border-top:1px solid #ffffff33;padding-top:14px;font-size:13px}
-#rvStats b{font-size:24px;display:block;color:#69eccb}
-#review input[type=range]{width:100%;accent-color:#118772;min-height:32px;margin:0}
-#review label{display:block;font-size:14px;margin-top:10px}
-#review output{float:right;font-weight:bold}
-#rvTools label{color:white}
-#rvTools input[type=range]{accent-color:#66e8cb}
-#review td,#review th{padding:8px 5px;font-size:13px}
-#review table{white-space:normal}
-#review button:disabled{opacity:.5}
-@media(max-width:800px){.rvLayout{grid-template-columns:1fr}#rvRail{grid-template-columns:repeat(3,1fr)}#rvRail span{font-size:12px}.rvBrief h1{font-size:32px}#rvStats b{font-size:19px}#rvMap{gap:10px}#rvMap span{gap:3px}#review .rvActions{flex-wrap:wrap}#review button{white-space:normal}#review .mono{font-size:10px}#review td,#review th{font-size:12px}}
-#risk12{border-top:1px solid #507082;padding-top:20px;margin-top:16px;font-size:14px;color:#e4f2fa}#risk12>b{font-size:20px}#risk12 p{color:#cadddf}#risk12 details{color:#14304a;background:white;padding:12px;margin:14px 0}#risk12 label{color:white}#risk12 input{accent-color:#70ebcf}#riskGraph12 svg{display:block;width:100%}.riskPair{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}.riskPair b{display:block;font-size:20px;color:#67e5c4}.riskPair span:first-child b{color:#ffb682}#review input:focus-visible,#review button:focus-visible{outline:3px solid #eea033;outline-offset:3px}#review button{min-height:44px}#review details summary{cursor:pointer}#review .rvDark{overflow-wrap:anywhere}#review .rvBrief{min-width:0}#review .rvBrief .rvActions{position:relative}#review #rvMap i{display:block}#review #rvMap div{overflow-wrap:anywhere}
- @media(max-width:800px){#review #risk12{scroll-margin-top:12px}#review .rvTop .mono{letter-spacing:.03em}#review .rvBrief h1{font-size:29px}#review #rvStats b{font-size:17px}}
- </style>
-<a class=skip href="#workspace">Skip to simulator</a><header><nav><strong><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#63eac4" d="M2 34L18 5h5l-4 8L8 34Z M14 34l10-19 14 19h-8l-6-8-4 8Z"/></svg>ATLAS</strong><small>Antonio Martino &nbsp; / &nbsp; Robotics operations</small><span class=pill>● &nbsp; Synthetic lab</span></nav></header>
-<main id=workspace tabindex="-1"><details id=ledger hidden style="margin:0 0 16px"><summary id=roleLabel>Session access</summary><form id=auth class=row><label>Enter the lead, analyst or reviewer key from the server terminal<input id=secret autocomplete=off required type=password style="width:100%"></label><button class=primary>Unlock</button></form><div id=recordsPanel hidden><button onclick="historyView()">Refresh ledger</button> <button id=signOut>Lock</button><h2>Approvals</h2><p id=ledgerRows style="white-space:pre-line;line-height:2"></p><h2>Missed-target alerts</h2><p id=alerts style="white-space:pre-line"></p></div><p id=notice aria-live=polite></p></details><div class="row topbar"><div id=sections role=navigation aria-label="Workspace"></div><div class=row><select id=facility aria-label="Simulation facility" onchange="switchSite(+this.value)"><option value=0>01 · Delta</option><option value=1>02 · Harbor</option><option value=2>03 · Summit</option></select><button onclick="document.getElementById('tour').showModal()">90-second tour</button></div></div>
-<dialog id=tour><div class=row><small class=tag>Antonio Martino • Portfolio walkthrough</small><button onclick="document.getElementById('tour').close()">Close</button></div>
-<h2>Would you spend another $160?</h2><p>At noon, 12 stations go offline. The lab needs 5,900 accepted demonstrations by 4 pm. Six spare stations can be staffed immediately.</p>
-<ol><li>Open the delay case. Two rush repairs cost $160 and meet the target if maintenance takes two hours.</li><li>Approve the plan and finish with a three-hour delay from noon. See the ten missed demonstrations.</li><li>Restart the case and choose four repairs. The extra $160 protects the target at three hours.</li><li>Open Executive. At $40 per miss, change delay probability from 25% to 50%. Which plan would you defend?</li></ol>
-<p>All data is synthetic. No employer systems are connected. Starting a case replaces the current simulation.</p><button class=primary onclick="document.getElementById('tour').close();$('facility').value=0;switchSite(0)">Start delay case →</button></dialog>
-<section id=impact hidden>
-<div class=band><small>ANTONIO MARTINO &nbsp; / &nbsp; OPERATIONS REVIEW</small>
-<h1>Did the floor recover?</h1><p>Compare two consecutive 30-minute windows. Check for missing telemetry before assigning a dollar value to the change.</p></div>
-<article><div class=row><h2 id=sourceName>Minute feed</h2><button id=downloadFeed onclick="downloadMinutes()">Export minutes ↓</button></div>
-<p id=feedState role=status></p>
-<div class=impactGrid>
-<div>First 30 min<b id=beforeQty>—</b></div><div>Last 30 min<b id=afterQty>—</b></div><div>Change in units<b id=diffQty>—</b></div><div>Estimated net<b id=netQty>—</b></div>
-</div>
-<p>Accepted demonstrations per minute · oldest to newest</p>
-<div id=minuteBars aria-label="Accepted units by minute" role=img></div>
-<div class=row><small>Baseline · 30 min</small><small>Comparison · 30 min</small></div>
-<p id=offDelta></p>
-<div class=row><label>Contribution per extra unit ($) <input type=number min=0 max=100000 step=.01 value=4 id=marginValue oninput="paintMinutes()"></label>
-<label>Intervention cost ($) <input type=number min=0 max=1000000 step=.01 value=80 id=costValue oninput="paintMinutes()"></label></div>
-<p id=assumption></p>
-<details><summary>How to interpret this comparison</summary><p>Net estimate = change in accepted units × contribution per unit − intervention cost. Both prices are editable assumptions. Work mix, staffing and ordinary recovery may explain the difference. A matched control and finance review are needed before claiming savings.</p></details>
+*{box-sizing:border-box}body{margin:0;color:#122f39;background:#f4f5ef;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main,header,footer{width:min(1100px,92%);margin:auto}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:19px 0;border-bottom:1px solid #ccd4cd}footer{border-top:1px solid #ccd4cd;margin-top:32px}b.logo{font-size:23px;letter-spacing:3px}b.logo:before{content:'◢';color:#007967;margin-right:8px}a{color:#006d60;font-weight:650;text-underline-offset:4px}nav{gap:20px;font-size:14px}small,.tag{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase}.tag{color:#006c5b}h1,h2,h3,p{margin:0}h1{font-size:clamp(38px,5vw,66px);letter-spacing:-.055em;line-height:1.05;margin:10px 0 12px}h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.035em;line-height:1.15;margin:6px 0 10px}p{max-width:75ch}section{margin:30px 0}button,select,.btn{cursor:pointer;font:inherit;font-weight:600;font-size:14px;border:1px solid #b5c9c4;color:#153942;border-radius:9px;background:white;padding:11px 15px;text-decoration:none}button:hover,.btn:hover{border-color:#008775;box-shadow:0 2px 5px #1232}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ed9138;outline-offset:3px}.primary{background:#006c5b;color:white;border-color:transparent}.panel,details{border:1px solid #d4ded8;background:white;padding:clamp(16px,2.4vw,30px);border-radius:18px}.dark{background:#0b2834;color:#effdf8;border:0}.dark small{color:#91e4cb}.dark button{background:#193e4b;color:#fff;border-color:#48626b}.dark button[aria-pressed=true]{background:#a8f1d5;color:#083431}.cluster{display:flex;gap:8px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}.station{padding:17px;border:1px solid #34515d;background:#123541;border-radius:12px}.station.limit{border-color:#efb46b;background:#383735}.limit small,.limit strong{color:#ffcd88}.station strong{font-size:35px;letter-spacing:-1px}.bar{height:7px;background:#071e28;margin:10px 0;border-radius:5px}.bar i{display:block;height:100%;background:#83e6c3;border-radius:5px}.limit i{background:#ffbb69}.settings{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}label{font-size:14px}select{display:block;width:100%;margin-top:5px;background:#113543;color:white;border-color:#57717a}.split{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.answer{background:#e2f3e9;border:0;margin-top:10px}.answer p+p,details p,article p{margin-top:10px}.line{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #bccfc8;font-variant-numeric:tabular-nums}.winner{color:#00634e;font-weight:700}summary{cursor:pointer;font-weight:700}details{margin:10px 0;padding:18px 22px}#tourText{color:#ffcf87;margin:14px 0}#tourText:empty{display:none}.stat{border-left:3px solid #008575;padding-left:14px}.stat b{display:block;font-size:30px}.muted{color:#476269;font-size:14px}.dark .muted{color:#c0d6dd}dialog{border:none;border-radius:20px;padding:26px;width:min(540px,94%);color:inherit}dialog::backdrop{background:#001823aa}dialog p{margin:14px 0}video{width:100%;margin-top:14px}textarea{width:100%;font:inherit} [hidden]{display:none!important}
+@media(max-width:720px){.split{grid-template-columns:1fr;gap:14px}.settings{grid-template-columns:1fr 1fr}.grid{gap:5px}.station{padding:10px 6px;font-size:12px}.station strong{font-size:24px}.station small{font-size:10px;letter-spacing:0}.stat{font-size:13px;padding-left:7px}.stat b{font-size:23px}nav{gap:12px}section{margin:21px 0}button,select{padding:11px 9px}.dark{padding:14px}.line{font-size:14px}header{padding:12px 0}}
+</style></head><body>
+<header><b class="logo">ATLAS</b><nav><a href="#evidence">Results</a><a href="/simulator.html">Full simulator ↗</a><a href="https://github.com/tonymartino700-oss/atlas-operations-lab">GitHub ↗</a></nav></header>
+<main>
+<section class="row"><div><div class="tag">Robotics operations / Antonio Martino</div><h1>Where do you send one crew?</h1><p>One hour left. Cover receiving, repair packing or wait. Which choice pays off?</p></div><button class="primary" id="tour">Start guided tour →</button></section>
+<article class="panel dark" id="desk">
+<div class="row"><small>Line 01 &nbsp; / &nbsp; Simulated shift</small><div class="cluster" id="cases"><button>Repair</button><button>Dispatch cap</button><button>Short staff</button><button>Missed opportunity</button></div></div>
+<p id="tourText" aria-live="polite"></p>
+<div class="grid" id="stations"></div>
+<div class="settings"><label>Receiving stations<select id="up"></select></label><label>Packing stations<select id="down"></select></label><label>Dispatch limit<select id="cap"></select></label><label>Relief delay<select id="delay"></select></label></div>
 </article>
-<article><h2>From a shift decision to an audit trail</h2><p>I built ATLAS to explore a question I face in lab operations. When equipment stops, how do we balance trained coverage, repair time and cost?</p>
-<p>Try a staffing decision in Challenge, inspect the stations in the twin, then check the outcome against the forecast. The simulator stays separate from incoming measurements.</p>
-<div class=row><button onclick="newGame(0)">Run a challenge →</button><button onclick="go('executive')">Review simulations</button><button onclick="go('reliability')">Check system health</button></div></article></section>
-<section id=review hidden>
-<div class=rvTop><div class=mono>ATLAS &nbsp; / &nbsp; ANTONIO MARTINO &nbsp; · &nbsp; SIMULATION</div><button onclick="go('welcome')">Exit review</button></div>
-<div id=rvRail></div>
-<div class=rvLayout>
-<div class=rvBrief>
-<small id=rvKicker></small>
-<h1 id=rvTitle tabindex="-1"></h1>
-<div id=rvBody></div>
-<div class=rvActions><button id=rvBack onclick="rvStep(rvStage-1)">Back</button><button class=launch id=rvNext onclick="rvStep(rvStage+1)"></button></div>
-</div>
-<div class=rvDark><div class=rvTop><b id=rvClock></b><span id=rvStatus></span></div>
-<div role=img aria-label="Five zones of 36 stations each" id=rvMap></div>
-<div id=rvKey>Mint · running &nbsp; / &nbsp; Slate · spare &nbsp; / &nbsp; Coral · fault &nbsp; / &nbsp; Gold · absent &nbsp; / &nbsp; Blue · repair</div>
-<div id=rvStats></div><div id=rvTools></div><div id=risk12 hidden></div></div>
-</div>
+<article class="panel answer split" aria-live="polite"><div><div class="tag">Recommended action · next 60 min</div><h2 id="pick"></h2><p id="why"></p><p id="risk" class="muted"></p></div><div><small>Change vs. waiting · net value</small><div id="plans"></div></div></article>
+<details><summary>Check the math and assumptions</summary><p>Each station processes 12 units per hour. The slowest stage sets the line rate. Covering receiving adds two stations after the relief delay and costs $10. Repairing packing adds one station after 10 minutes and costs $8.</p><p id="math"></p><p>Each extra unit contributes $4. The model allows fractional output, assumes constant demand and has no intermediate inventory. Ties favor lower cost. All dollar amounts are illustrative.</p></details>
+<section class="panel" id="evidence">
+<div class="tag">Stress test / 3,072 simulated shifts</div><h2>How often did the planner beat a simple rule?</h2>
+<p>Only 296 times. The rule sends the crew to whichever stage has fewer stations and waits on a tie. ATLAS also considers dispatch limits, time and cost.</p>
+<div class="grid"><div class="stat"><b>296</b>Wins</div><div class="stat"><b>2,688</b>Ties</div><div class="stat"><b>88</b>Losses</div></div>
+<p>ATLAS gained just <b>$0.04 per hour on average</b> over the rule. When dispatch capacity rose unexpectedly, waiting could cost the team $38 in missed output.</p><br>
+<div class="cluster"><button id="loss" class="primary">Replay the $38 miss ↑</button><a class="btn" href="/stress.csv" download>Download all cases ↓</a></div>
+<details><summary>How the test works</summary><p>We locked each decision before replaying the hour minute by minute. For each of 256 starting conditions, actual dispatch changed by −24, 0 or +24 units/h, relief arrived on time or 15 minutes late, and repair took 10 or 55 minutes. All 12 combinations counted equally.</p><p>The planner lost money against waiting in 864 cases. The grid tests sensitivity to assumptions. It provides no estimate of how often disruptions occur in a real facility.</p><p><a href="/stress.mjs" download>Download replay code</a> · <a href="/flow.js" download>Planning equations</a></p></details>
 </section>
-<section id="liveOps" hidden>
-<style>
-#liveOps{--ink:#10283e;--mint:#66e5c1;padding:18px 0}
-#liveOps article{background:white;border:1px solid #d7e1e9;border-radius:16px;padding:18px;min-width:0}
-#liveOps .deep{background:var(--ink);color:#fff}
-#liveOps h2,#liveOps h3{color:inherit;margin:0 0 8px}
-#liveOps small{color:inherit;opacity:.85}
-#liveOps .fx{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
-#liveOps .cols,#liveOps .metrics,#liveOps .tiles{display:grid;gap:12px;margin:12px 0;grid-template-columns:1.65fr 1fr}
-#liveOps .metrics{grid-template-columns:repeat(4,1fr)}
-#liveOps .metrics b{display:block;color:var(--mint);font-size:clamp(22px,3vw,34px);font-variant-numeric:tabular-nums}
-#liveOps button,#liveOps select,#liveOps input{padding:8px 11px;border:1px solid #b4c8d6;border-radius:8px;background:white;color:var(--ink);font:600 14px system-ui;min-width:0}
-#liveOps button:hover,#liveOps button.hot{background:var(--mint);border-color:var(--mint)}
-#liveOps button:disabled{opacity:.45}
-#liveOps .tiles{grid-template-columns:repeat(3,1fr);gap:7px}
-#liveOps .tiles button{text-align:left;padding:10px;background:#f4f8fa;border-color:#dae5ea}
-#liveOps .tiles button[aria-pressed=true]{outline:2px solid #146c98}
-#liveOps .rack{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:7px}
-#liveOps .rack i{border-radius:3px;background:#177c70;color:white;text-align:center;font:600 12px/23px system-ui}
-#liveOps .rack .A{background:#ffcc66;color:#482900}
-#liveOps .rack .F{background:#be4252}
-#liveOps .rack .C{background:#3868ba}
-#liveOps .track{background:#e6edf2;height:9px;border-radius:4px;margin:4px 0 10px;overflow:hidden}
-#liveOps .track div{height:100%;background:#138574}
-#liveOps p{margin:10px 0;color:inherit}
-#liveOps a{color:#15588c}
-@media(max-width:820px){#liveOps .cols{grid-template-columns:1fr}#liveOps .tiles,#liveOps .metrics{grid-template-columns:1fr 1fr}}
-</style>
-<style>
-body:has(#liveOps:not([hidden])){background:#eef2f5}
-body:has(#liveOps:not([hidden])) .topbar>.row{display:none}
-body:has(#liveOps:not([hidden])) #sections{display:flex;flex-wrap:wrap;gap:4px}
-body:has(#liveOps:not([hidden])) #sections button{font-size:13px;padding:7px 10px}
-#liveOps{padding-top:4px;--ink:#0b2234;--mint:#78f2c5}
-#liveOps article{box-shadow:0 3px 12px #10283e06}
-#liveOps #stage{background:radial-gradient(ellipse at 74% 50%,#1b4250,transparent 62%),#071c2a;color:#f6faff;display:grid;grid-template-columns:40% 60%;padding:0;overflow:hidden;margin-bottom:12px;border:0}
-#liveOps #story{padding:clamp(18px,3vw,40px);padding-right:0;align-self:center;z-index:1}
-#liveOps #story h1{color:white;font-size:clamp(30px,3.6vw,53px);line-height:1.04;letter-spacing:-.045em;margin:15px 0}
-#liveOps #story p{font-size:16px;color:#c6d7e2;max-width:36ch;margin:16px 0 22px}
-#liveOps .tag{font:700 11px/1.5 ui-monospace,monospace;color:#75e9c4;letter-spacing:.12em}
-#liveOps #machine{align-self:center;min-width:0}
-#liveOps #armView{display:block;width:100%;height:auto;background:transparent;border:none}
-#liveOps #readout{padding:0 18px 16px;font:12px ui-monospace,monospace;color:#c2e4ea}
-#liveOps #stage button{padding:10px 14px}
-#liveOps button.ghost{color:white;background:#ffffff09;border:1px solid #708999}
-#liveOps .ghost:hover{color:#091c2c}
-#liveOps #strategy{border-left:4px solid #008069;margin-bottom:12px}
-#liveOps #strategy p{max-width:85ch}
-#liveOps .deep+.deep{margin-top:12px}
-#liveOps #field a{text-decoration:underline}
-#liveOps #field p{color:#365166}
-#liveOps #field h3{font-size:21px}
-#liveOps button:focus-visible{outline:3px solid #059ac4;outline-offset:3px}
-@media(max-width:800px){#liveOps #stage{grid-template-columns:1fr}#liveOps #story{padding:20px 20px 0}#liveOps #story p{margin:10px 0 14px}body:has(#liveOps:not([hidden])) #sections{flex-wrap:nowrap;overflow:auto;max-width:100%;white-space:nowrap}body:has(#liveOps:not([hidden])) .topbar{min-width:0;display:block}#liveOps #readout{font-size:11px}}
-</style>
-<div class="fx" style="margin-bottom:12px"><b>ATLAS &nbsp; / &nbsp; Control room</b><div class="fx"><button id="watchAT" class="hot">Watch 60s demo ▶</button><button id="jumpAT">Model lab &amp; testing ↓</button><a href="/ATLAS-Case.pdf" download>Business case PDF</a></div></div><dialog id="filmAT" style="width:min(94vw,980px);max-width:94vw;background:#071b29;color:white;border:none;border-radius:18px;padding:14px"><div class="fx"><b>ATLAS / The bottleneck decision</b><form method="dialog"><button>Close</button></form></div><video id="playAT" controls playsinline preload="none" style="width:100%;max-height:70vh" poster="/ATLAS.png" src="/ATLAS-60.webm"></video><a style="color:#68edc4" href="/ATLAS-60.webm" download>Download video</a></dialog><article id="stage">
-<div id="story"><div class="tag" id="storyTag">ROBOTICS OPERATIONS / SIMULATION</div>
-<h1 id="storyTitle">Run the shift.</h1>
-<p id="storyCopy">A robot is down and its operator is away. Which action gets production moving again?</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="hot" id="storyNext">Start guided demo →</button><button class="ghost" id="storyExit">Industry cases</button></div>
-</div>
-<div id="machine"><canvas width="1200" height="650" id="armView" role="img" aria-label="Animated industrial robot transferring a workpiece between conveyor belts"></canvas>
-<div class="fx" id="readout"><span id="armLabel"></span><button class="ghost" id="armMotion">Pause motion</button></div></div>
-</article>
-<style>
-#liveOps #dcPanel{background:#091e2c;color:#f1f9fe;border:none;padding:clamp(15px,3vw,32px);margin:14px 0}
-#dcPanel strong{display:block;font-size:28px;margin:6px 0}
-#dcPanel strong small{font-size:12px}
-#dcRates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
-#dcRates>div{border-radius:10px;background:#153446;padding:16px}
-#dcRates .pin{background:#3b3029;color:#ffbf7a}
-#dcRates .meter{height:5px;background:#061725;margin-bottom:8px}
-#dcRates i{display:block;background:#68edc4;height:100%}
-#dcRates .pin i{background:#ffad57}
-#dcRows>div{border-bottom:1px solid #345062;padding:8px 0;font-variant-numeric:tabular-nums}
-#dcPanel label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:#d5e8ee}
-#dcPanel #dcPick,#dcPanel a{color:#73f2c5}
-#dcPanel summary{color:#112f44}
-#dcPanel details{background:#fff;color:#112f44}
-#dcPanel details a{color:#005d58}
-#dcPanel .cols>div{min-width:0}
-@media(max-width:600px){#dcRates{grid-template-columns:1fr}#dcRates>div{padding:10px}#dcRates strong{font-size:20px;display:inline;margin-left:12px}}
-</style>
-<article id="dcPanel">
-<div class="fx"><div><div class="tag">DECISION LAB &nbsp; / &nbsp; ONE-HOUR SCENARIO</div><h2>Where will a repair pay off?</h2></div><button id="dcReset">Reset scenario</button></div>
-<p>One crew, three stages. Cover two idle receiving stations or repair one packing station. Dispatch limits what you can ship.</p>
-<div class="fx"><label>Receiving stations <select id="dcUp"><option>6</option><option>7</option><option selected>8</option><option>9</option></select></label><label>Packing stations <select id="dcDown"><option selected>6</option><option>7</option><option>8</option><option>9</option></select></label><label>Dispatch limit <select id="dcCap"><option>72</option><option>84</option><option>96</option><option selected>108</option><option>120</option></select></label><label>Relief delay <input id="dcDelay" type="range" min="0" max="60" step="5" value="0"><span id="dcLabel"></span></label></div>
-<div id="dcRates"></div>
-<div class="cols"><div aria-live="polite"><h3 id="dcPick"></h3><p id="dcWhy"></p><small id="dcTest"></small></div><div id="dcRows"></div></div>
-<small>Independent scenario · 12 units per station-hour · $4 per extra unit · $10 for relief · $8 for a 10-minute repair · no buffers. Ask the shift assistant about the packing bottleneck.</small>
-<details><summary>Study results · 256 simulated shifts</summary><p>The planner chose the higher net return in 176 cases and tied in 80 against always covering receiving. Mean advantage was $16.88 per simulated hour. Both approaches used the same costs and known conditions. This is a comparison with a fixed rule, not a study of people or actual savings.</p><a href="/benchmark.csv" download>Download all scenarios</a></details></article>
-<article id="strategy"><div class="fx"><h3>Recovery plan</h3><button id="strategyApply" class="hot">Apply next step</button></div><p id="strategyText"></p><small id="strategyOther"></small></article>
-<article class="deep">
-<div class="fx"><div><small>ATLAS &nbsp; / &nbsp; SIMULATED OPERATIONS</small><h2>Live shift lab</h2></div><div class="fx"><select aria-label="Shift" id="lfShift"><option>Day · 06–14</option><option>Swing · 14–22</option><option>Night · 22–06</option></select><button id="lfPause">Pause</button><button id="lfStep">+1 min</button><button id="lfReset">Reset shift</button></div></div>
-<div class="metrics" id="lfMetrics"></div><small id="lfClock"></small>
-</article>
-<article class="deep">
-<div class="fx"><div><small>SHIFT CONTROL</small><h3 id="exTitle">Executive view</h3></div><select id="exRole" aria-label="Demo role"><option>Manager</option><option>Operator</option><option>Observer</option></select></div>
-<div class="metrics" id="exKPI"></div>
-<div class="fx"><small id="exDB"></small><small>Demo roles · local device only</small><button id="exReport">Download handoff</button></div>
-</article>
-<div class="cols">
-<article><div class="fx"><h3>Floor explorer</h3><label>Rotate <input id="exAngle" type="range" min="-60" max="60" value="0" aria-label="Rotate floor"></label></div>
-<canvas id="exMap" width="900" height="470" style="width:100%;background:#10283e;border-radius:12px;cursor:pointer" aria-label="Select a station or use the station list below"></canvas>
-<small>Select a tower to inspect a station. Height indicates simulated wear. Red indicates a fault, amber an uncovered station, blue relief and green standard operation.</small><p id="exRead"></p></article>
-<article><h3>Maintenance outlook</h3><p id="exRisk"></p><button id="exService">Service selected station</button>
-<p><small>Scenario model · wear advances while running. At 85% a warning appears. At 100% a fault opens. Service resets wear instantly. No hardware readings.</small></p>
-<h3>Staffing stress test</h3><label>Additional callouts <input type="number" min="0" max="60" value="15" id="exOut" style="width:75px"></label><p id="exWhat"></p></article></div>
-<div class="cols"><article><div class="fx"><h3>Station map</h3><small>12 projects · 10 stations each</small></div>
-<small>✓ Running &nbsp; F Fault &nbsp; A Away &nbsp; C Covered</small>
-<div class="tiles" id="lfTiles"></div><small>Choose a project to manage its stations. Each operator supervises two stations.</small></article>
-<article><h3 id="lfName"></h3><div class="fx"><select id="lfStation" aria-label="Station"></select><button id="lfNext">Next issue →</button></div>
-<p id="lfState"></p>
-<div class="fx"><button id="lfBreak">Trigger fault</button><button id="lfAway">Mark pair away</button><button id="lfFix" class="hot">Repair</button></div>
-<hr><h3>Coverage planner</h3><p id="lfAdvice"></p><button id="lfCover" class="hot">Assign relief</button>
-<p><small>Up to two running pairs per available operator during relief. Coverage ends when the absent operator returns.</small></p>
-<label>Flag away after <select id="lfLimit"><option>2</option><option selected>5</option><option>10</option></select> min</label><p id="lfAlerts"></p></article></div>
-<div class="cols"><article><div class="fx"><h3>Incident desk</h3><button id="exOpen">Inspect oldest</button></div>
-<p id="exStatus"></p><select aria-label="Open incident" id="exTicket"></select>
-<p id="exInfo"></p><div class="fx"><select id="exOwner" aria-label="Assign incident"><option>Unassigned</option><option>Maintenance</option><option>Controls</option><option>Shift lead</option></select><select id="exCause" aria-label="Confirmed cause"><option>Unconfirmed</option><option>Fixture misalignment</option><option>Sensor drift</option><option>Blocked path</option><option>Component wear</option></select><button id="exClose">Resolve & repair</button></div>
-<details><summary>Resolution history</summary><div id="exClosed"></div></details></article>
-<article><div class="fx"><h3>Shift handoff</h3><button id="exArchive">Save snapshot</button></div><div id="exBrief" style="white-space:pre-line"></div><details><summary>Saved handoffs</summary><div id="exPast" style="white-space:pre-line"></div></details></article></div>
-<div class="cols"><article><h3>Shift assistant</h3><small>Local calculations · optional hosted AI selects the relevant analysis</small><form id="lfAsk" class="fx"><input style="flex:1;width:100%" id="lfQ" maxlength="400" placeholder="Why is output down?" aria-label="Ask about this shift"><button>Ask</button></form><label><input id="exAI" type="checkbox"> Use hosted AI (sends question and simulated metrics)</label><div id="exAnswer" role="status"></div><p role="status" id="lfReply"></p>
-<h3>Activity log</h3><div id="lfLog"></div></article>
-<article><h3>Cost of lost capacity</h3><label>Estimated $ per idle station-hour <input style="width:85px" type="number" id="lfRate" min="0" max="10000" value="60"></label><p id="lfLoss"></p><small>Model assumes 12 units per active station-hour. Avoided cost compares covered minutes with leaving those stations idle.</small></article></div>
-<div class="cols" id="proofLab">
-<article><small>MODEL LAB &nbsp; / &nbsp; NASA C-MAPSS · FD001</small><h3>When should a warning fire?</h3>
-<p>Can ten sensors identify the last 30 cycles of a simulated turbofan engine? I trained a nearest-centroid classifier on 80 engines and held out 20 entire engines for testing.</p>
-<label>Alert threshold <input id="cutoffAT" type="range" min="-5" max="15" step="5" value="0"></label>
-<p id="statsAT" aria-live="polite"></p>
-<div style="background:#dce7ed;border-radius:6px;overflow:hidden"><div id="barAT" style="background:#047967;height:10px"></div></div>
-<small>Share of late-life readings detected</small>
-<p>Replay engine 100 <select id="cycleAT" aria-label="Engine cycle"><option>50</option><option>120</option><option>170</option><option>190</option></select></p><p id="scoreAT"></p>
-<small>Scores are distances on a linear scale. A higher threshold reduces false alarms but misses more late-life readings. Adjacent readings are correlated. This benchmark is separate from the simulated robot wear rules.</small>
-<p><a href="/train.py" download>Training script</a> · <a href="https://github.com/DemetraAS/C-MAPSS/blob/main/train_FD001.txt" target="_blank" rel="noopener">Source data ↗</a></p></article>
-<article><small>EXECUTIVE BRIEF &nbsp; / &nbsp; 01</small><h3>What is 15 minutes worth?</h3><p>In a 30-minute scenario, immediate relief beats repair by $22. Delay relief by 15 minutes and repair wins by $2.</p><a href="/ATLAS-Case.pdf" download>Download the business case (PDF)</a>
-<hr><h3>Test the demo</h3><p>Can you explain why repairing a station can leave output unchanged? Start the guided demo, then find the alert threshold that catches 532 late-life readings.</p>
-<button id="trialAT">Start timed review</button><p id="trialMsg" role="status"></p><small>Self-guided test · stays in this tab. No personal data collected.</small>
-<p><a href="https://github.com/tonymartino700-oss/atlas-operations-lab" target="_blank" rel="noopener">Inspect source and tests ↗</a></p></article></div>
-<div id="field" class="cols"><article><small>01 &nbsp; / &nbsp; AUTOMOTIVE ASSEMBLY</small><h3>BMW · Catch a conveyor fault early</h3>
-<p>BMW reports that early fault detection at Regensburg prevents over 500 minutes of assembly disruption per year. Maintenance teams use advance notice to plan interventions.</p>
-<a target="_blank" rel="noopener" href="https://newsroom.bmwgroup.com/global/smart-maintenance-using-artificial-intelligence">BMW Group report ↗</a>
-<p><b>ATLAS exercise</b> · A station has 40 running minutes left. Compare a planned stop with waiting for failure.</p><button id="caseWear">Compare downtime →</button><p id="wearResult" role="status"></p></article>
-<article><small>02 &nbsp; / &nbsp; FULFILLMENT</small><h3>Amazon · Follow the bottleneck</h3>
-<p>Amazon reports that Sequoia can accelerate inventory identification and storage by up to 75%, while reducing order processing time by up to 25%. A faster step affects only part of the journey.</p>
-<a target="_blank" rel="noopener" href="https://assets.aboutamazon.com/11/d9/f4aaa67e48ed802c0bb4f2908c10/amz-df23-factsheet-final.pdf#page=3">Amazon fact sheet ↗</a>
-<p><b>ATLAS exercise</b> · Receiving handles 100 units/hour and packing handles 115. Increase receiving capacity and find the new constraint.</p><label>Receiving boost <input type="range" id="flowBoost" min="0" max="75" value="25"></label><p id="flowResult"></p></article></div>
-<small>Independent exercises with illustrative assumptions. Company figures are reported by their respective sources. No affiliation or facility data access.</small>
-<div class="cols"><article><div class="fx"><h3>90-day baseline</h3><button id="lfCSV">Export 270 shifts ↓</button></div><p id="lfAvg"></p><div id="lfChart"></div><small>Generated history · weekly averages, oldest first. Last group covers six days. Separate from the current exercise.</small></article>
-<article><h3>Fault scenario source</h3><small>Published UCI LP1 sample · 88 trials</small><div id="lfUci"></div>
-<p>Manual faults draw from the three abnormal classes, weighted by their published shares. These percentages describe a research sample, not field failure rates.</p><a href="https://archive.ics.uci.edu/ml/machine-learning-databases/robotfailure-mld/robotfailure.data.html" target="_blank" rel="noopener">Seabra Lopes & Camarinha-Matos · UCI Robot Execution Failures ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></article></div>
-</section>
-<section id=welcome hidden><button class="primary" style="margin-bottom:14px" onclick="go('liveOps')">Run live shift lab →</button>
-<div class=splash><div class=invite><div class=mono>ANTONIO MARTINO &nbsp; / &nbsp; ROBOTICS OPERATIONS</div>
-<h1>Four hours.<br>One shift to save.</h1>
-<p>Twelve stations fail. Eight operators are out. You have $2,000 and a production target of 5,900. How would you run the floor?</p>
-<div class=row style="justify-content:flex-start"><button class=launch onclick="rvStart()">Hiring manager review →</button><button onclick="newGame(0)">Take the challenge →</button><button onclick="arenaMode(false)">Explore the twin</button></div>
-<button class=film onclick="go('copilot')">Ask Copilot →</button> &nbsp; <button class=film onclick="walkthrough()">▶ &nbsp; Watch a 30-second walkthrough</button></div>
-<div class=poster><div class=indicator><span>● &nbsp; NOON INCIDENT</span><b>12 offline</b></div><canvas id=cover width=900 height=770 role=img aria-label="Perspective view of simulated robotics workstations"></canvas><div class=mono>DELTA &nbsp; / &nbsp; 180 STATIONS &nbsp; / &nbsp; SIMULATION</div></div></div>
-<article id=saved12 hidden><p id=savedName12></p><div class=row><button onclick="resume12()">Reopen cost review</button><button onclick="forget12()">Remove saved review</button></div></article><div class="row caseHeader"><h2>Choose your next shift</h2><small>Best scores stay on this device when storage is available.</small></div><div id=caseCards></div><div class=proof><article><div class=tag>01 · Lead</div><h2>Cover the floor</h2><p>Match available operators with certified seats across three rotations.</p><button onclick="go('people')">Workforce →</button></article>
-<article><div class=tag>02 · Decide</div><h2>Defend the extra $160</h2><p>Change the odds of a delay and find when additional repairs pay off.</p><button onclick="go('executive')">Executive →</button></article>
-<article><div class=tag>03 · Verify</div><h2>Inspect the evidence</h2><p>Review local test results, recovery checks and limitations before trusting a forecast.</p><button onclick="go('reliability')">System health →</button> <button onclick="go('impact')">Measure impact →</button></article></div>
-<article><div class=tag>Meet the creator</div><h2>Antonio Martino</h2><p>I started as a robotics operator and moved into lab operations leadership. I built this simulation with AI coding assistance to explore a decision leads face on a busy floor. When does it make sense to pay for faster repairs?</p><p style="margin-top:10px">Independent portfolio project. All data and outcomes are simulated. No employer systems are connected.</p>
-<details><summary>Architecture and decision boundaries</summary><div class=flow><div>Operator inputs<small>Staff, repairs, budget</small></div><span>→</span><div>Local planner<small>Check feasible choices</small></div><span>→</span><div>3D replay<small>Compare cost and output</small></div></div>
-<div class=flow><div>Command<small>Separate approval flow</small></div><span>→</span><div>Python API<small>Roles and recalculation</small></div><span>→</span><div>Database<small>Decisions and audit</small></div></div><p>The challenge runs in the browser. Server approvals require the backend edition. The optional AI assistant can explain a decision but cannot authorize it.</p></details></article>
-</section>
-<section id=arena hidden>
-<div class=deck>
-<div class="row mast"><span class=mono id=modeLabel>ATLAS / OPERATIONS LAB</span><div class=row><button id=challengeTab onclick="if(!game)arenaMode(true)">Challenge</button><button id=twinTab onclick="arenaMode(false)">Digital twin</button><button onclick="walkthrough()">▶ Guided replay</button></div></div>
-<div class="row headline"><div><h1 id=arenaTitle>Can you save the shift?</h1><button hidden id=rvReturn onclick="go('review');rvStep(rvStage)">Back to review</button><p id=mission></p></div><select id=casePick aria-label="Challenge incident" onchange="newGame(+this.value)"><option value=0>01 · Split shift</option><option value=1>02 · Tight budget</option><option value=2>03 · Slow repair</option><option value=3>04 · Late coverage</option><option value=4>05 · Priority window</option><option value=5>06 · Staffing squeeze</option></select></div>
-<div id=demoText hidden role=status></div>
-<div id=stadium>
-<div class=mapwrap>
-<div class="row cockpit"><b id=siteClock></b><div><button onclick="camHome()">Overview</button> <button id=heatBtn onclick="heat=!heat;drawTwin()">Heat map</button> <button id=freeze onclick="still=!still;animateTwin()">Pause</button></div></div>
-<canvas id=world width=1000 height=645 tabindex=0 aria-label="Facility. Left and right arrows rotate. Plus and minus zoom. Use zone and station selectors below for keyboard inspection."></canvas>
-<div class="row tools"><select id=deckPicker aria-label="Floor" onchange="changeDeck()"><option value="-1">All floors</option><option value="0">L1 · Handling</option><option value="1">L2 · Logistics</option></select><select id=zoomZone aria-label="Focus zone" onchange="focusBay(+this.value)"></select><select id=seat aria-label="Station number" onchange="inspectSeat()"></select><button onclick="turnCam(-1)" aria-label="Rotate left">↶</button><button onclick="turnCam(1)" aria-label="Rotate right">↷</button><button onclick="zoomCam(-1)" aria-label="Zoom out">−</button><button onclick="zoomCam(1)" aria-label="Zoom in">+</button></div>
-<div id=keyTwin></div><div class="row readout"><span id=stationInfo aria-live=polite></span><small>Drag to orbit · Tap to inspect</small></div>
-</div>
-<div class=planbox>
-<div id=hud></div>
-<div id=choices>
-<label>Move operators to spares <output id=valM></output><input id=mov type=range min=0 max=6 value=0 oninput="editPlan()"></label>
-<label>Call in qualified relief <output id=valA></output><input id=hire type=range min=0 value=0 oninput="editPlan()"></label>
-<label>Expedite repairs <output id=valR></output><input id=repair type=range min=0 value=0 oninput="editPlan()"></label>
-<label class=fast><input id=fast type=checkbox onchange="editPlan()"> Priority service · one hour faster</label>
-<p id=priceNote></p>
-</div>
-<div id=coach><div class=budgetTrack><div id=spent></div></div><p id=explain></p><div class=row><details><summary>Get a hint</summary><p id=advice></p></details><button id=rewindChoice onclick="backOne()">Undo</button></div></div>
-<div id=mainButtons></div><div id=returnPlan hidden><p id=returnLabel></p><button onclick="replayPlan('mine')">My plan</button><button onclick="replayPlan('atlas')">ATLAS</button><button onclick="replayPlan('delay')">+1 hour</button></div><div id=pace></div>
-</div></div>
-<div class="row timeline"><button id=playTwin onclick="toggleReplay()">▶ Play</button><input id=scrub aria-label="Shift time in quarter hours after noon" type=range min=0 max=16 value=0 oninput="seek(+this.value)"><b id=timeLabel></b><button id=voiceBtn hidden onclick="narrate()">Read brief</button></div>
-</div>
-<article id=compare hidden aria-live=polite></article>
-<details id=rules><summary>How the challenge is scored</summary><p>Each station produces five accepted demonstrations per hour. At noon the lab has 3,000. One zone loses equipment and another loses staff. Up to six free transfers and qualified relief staff start immediately. Up to six repairs restore blocked seats after the quoted delay. Priority service costs extra per repair. The budget is a hard ceiling.</p><p>Loss equals rush and relief fees plus $40 per demonstration below target. Surplus carries no bonus. ATLAS checks every feasible combination and minimizes loss, breaking ties by lower spend and then higher output. Your score is the percentage of the possible improvement over doing nothing, rounded down. Only a minimum-loss response gets 100. These scenarios are deterministic and separate from Command's live selection and approval ledger.</p></details>
-</section>
-<section id=command hidden><div class=row id=cases><small>Start a new case</small><button id=case0 onclick="scenario(0)">01 · Delay risk</button><button id=case1 onclick="scenario(1)">02 · Spare capacity</button><button id=case2 onclick="scenario(2)">03 · Escalation</button></div><div id=hero class=row><div><div class=tag><span id=siteName>Delta</span> &nbsp; / &nbsp; Shift A &nbsp; / &nbsp; Noon · 4 hours left</div><h1 id=title></h1><p id=intro></p></div><div><button onclick="arenaMode(false)">View digital twin</button> <button onclick="reset()">Reset</button> <button class=primary id=trip onclick="outage()">Simulate outage</button> <button id=stress onclick="$('form').parentElement.open=true;$('form').parentElement.scrollIntoView()">Edit scenario</button></div></div>
-<div id=steps></div><p id=promptLine></p>
-<article id=replay hidden><div class=row><h2>Shift replay</h2><button onclick="play()">▶ Play four hours</button></div><div class=row><span id=clock></span><b id=production></b></div><progress id=progress max=6000 aria-label="Accepted demonstrations"></progress><p id=milestone></p><p id=result></p></article><div class=grid id=kpi aria-live=polite></div>
-<article id=brief hidden></article><div class="grid split"><article><div class=row><h2>Station map</h2><small id=status></small></div>
-<div class="row legend"><span class=good>■ Running</span><span style="color:#556c87">□ Standby</span><span class=bad>▨ Offline</span><span style="color:#4666c0">■ Repair queued</span></div>
-<div id=room></div><button id=toggle onclick="flip()" style="margin-top:10px">Show station grid</button><div id=floor hidden></div><p id=inspect>Select a station to inspect its assignment.</p></article>
-<article><div class=tag>Decision support &nbsp; / &nbsp; Rules engine</div><h2 id=head></h2><div id=options></div></article></div>
-<div class="grid split"><article><h2>Repair delay sensitivity</h2><div id=bars></div></article><article><div class=row><h2>Decision log</h2><button onclick="downloadLog()">Export report ↓</button></div><div id=log></div></article></div>
-<details><summary>Stress test the plan · Edit assumptions</summary><p>Changes restart the incident. Try a 4-hour repair or a target of 6,000 to test when escalation is necessary.</p><form class=row id=form>
-<label>Shift target<input id=goal required type=number min=3000 max=8000 value=5900></label><label>Failed stations<input id=count required type=number min=1 max=30 value=12></label><label>Repair hours<input id=hours required type=number min=1 max=4 value=2></label><label>Lab zone<select id=area></select></label><button class=primary>Run scenario</button></form></details>
-</section><section id=copilot hidden><div class=band><small>COPILOT / SHIFT CONTEXT</small><h1>Question the plan</h1><p>Try “What if repairs take 3 hours?” or ask for a shift report. Choose live AI for follow-up questions or keep the built-in calculator.</p></div><article id=assistant><div class=row><h2>ATLAS Copilot</h2><small id=chatStatus role=status>Offline · calculated answers</small></div><div id=onlinePanel style="background:#e0f6ef;padding:14px;border-radius:12px;margin:12px 0"><label style="display:flex;align-items:center;gap:10px"><input id=online style="width:20px;height:20px" type=checkbox onchange="clearThread()">Use live AI</label><p style="margin:6px 0">When enabled, your question, recent turns and simulated Command shift go to OpenAI through Netlify. Keep personal and workplace data out. AI interprets your question. The simulator calculates the figures and checks proposed plans against capacity. Answers apply to Command, not Challenge.</p></div><div id=topics></div><div id=transcript aria-live=polite></div><form id=ask><input id=query aria-label="Question about this shift" maxlength=600 required placeholder="Why are we behind?"><button class=primary id=sendChat>Ask</button></form><div class=row><button onclick="talk('Draft a shift report')">Draft shift report</button><button onclick="clearThread()">Clear conversation</button></div><p id=reply aria-live=polite></p><p>Answers use the current scenario. To change numbers, use Edit scenario.</p></article>
-</section><section id=people hidden>
-<div class=band><small>WORKFORCE / NEXT SHIFT</small><h1>Staff the next rotation</h1><p>Assign available operators to certified roles. The next-shift schedule is independent of the noon recovery exercise.</p></div>
-<article><div class=row><label>Rotation<select id=rotation onchange="staff()"><option>Day · 08–16</option><option>Swing · 16–00</option><option>Night · 00–08</option></select></label><label>Simulated absences<input id=absent type=range min=0 max=32 value=12 oninput="staff()"></label><label>Skill filter<select id=filterZone onchange="staff()"><option>All zones</option></select></label><button onclick="saveText('schedule.csv',rosterCSV)">Export schedule ↓</button></div><div id=staffResult></div></article>
-</section>
-<section id=engineering hidden>
-<div class=band><small>ENGINEERING / PROJECTED 3D VIEW</small><h1>Robot cell inspection</h1><p>Explore a 36-station zone. Drag to rotate. Motion is illustrative, and status follows the current simulation.</p></div>
-<article><div class=row><label>Zone<select id=cellZone onchange="paintOnce()"></select></label><label>Camera angle<input type=range id=angle min=-180 max=180 value=34 oninput="paintOnce()"></label><button id=motion onclick="paused=!paused;animateLab()">Pause motion</button></div>
-<canvas width=1000 height=480 id=scene role=img aria-label="Animated zone with 36 articulated robot arms"></canvas><p id=cellLegend></p></article>
-<article><div class=row><h2>Maintenance watchlist</h2><button onclick="saveText('inspection.csv',equipmentCSV)">Export all 180 ↓</button></div><p id=healthModel></p><div id=healthList></div></article></section>
-<section id=intelligence hidden><div class=band><small>INTELLIGENCE / INCIDENT REVIEW</small><h1>Investigate the interruption</h1><p>Separate measured impact from possible causes. All signals are generated for this exercise.</p></div><article id=incident></article><article id=model style="margin-top:17px"></article><article><div class=row><h2>Investigation checklist</h2><small id=checkProgress></small></div><div id=checklist></div></article></section>
-<section id=executive hidden><div class=band><small>EXECUTIVE / DECISION MEMO</small><h1>Shift economics</h1><p id=memo></p></div><article><div class=row><h2>Facility comparison</h2><div><button onclick="saveText('shift-memo.txt',memoText())">Download brief ↓</button> <button onclick="window.print()">Print / PDF</button></div></div><div id=portfolio></div></article><article id=econ><div class="grid split"><div><div class=tag>Finance · What-if analysis</div><h2>How much is a delay worth?</h2><p>Change the assumptions to compare the two plans. These are illustrative inputs, not measured probabilities.</p><label>Chance of one extra hour <output id=odds></output><input id=risk type=range min=0 max=100 value=50 oninput="finance()"></label><label>Cost per missed demonstration <output id=price></output><input id=loss type=range min=0 max=100 value=40 oninput="finance()"></label></div><div id=money aria-live=polite></div></div><section id=frontier></section><details><summary>Audit the calculation</summary><p>Expected cost = rush fees + cost per miss × [(1 − delay probability) × nominal shortfall + delay probability × delayed shortfall]. Shortfall is never negative. Surplus has zero value. The top comparison uses the two target-based responses. The table evaluates every repair count after free transfers. More free transfers always yield at least as much output as substituting a paid repair. Delay is capped at shift end. The comparison does not authorize a plan.</p></details></article><article style="margin-top:16px"><div class=row><h2>Last eight browser simulations</h2><small id=persistence></small></div><p id=records></p></article></section>
-<section id=reliability hidden>
-<div class=band><small>RELIABILITY / OPERATIONS</small><h1>System health</h1><p>Live readings require the local server and a valid key. The build evidence below is a separate, offline test.</p></div>
-<article><div class=row><h2>Service snapshot</h2><button id=refreshHealth onclick="readHealth()">Refresh readings</button></div><p id=serviceState role=status></p><div id=readings></div></article>
-<article><div class=row><h2>Release check · v0.7</h2><small class=tag>Local test / No network</small></div><div class=grid><div class=note>Requests<div class=num>240</div>6 concurrent workers</div><div class=note>Writes<div class=num>48</div>SQLite approvals</div><div class=note>Errors<div class=num>0</div>In this run</div><div class=note>95th percentile<div class=num>10.37 ms</div>In-process WSGI</div></div>
-<p>Fixture benchmark on a temporary database. No network, external AI, email, or browser rendering was timed. Run benchmark.py to compare on another host.</p></article>
-<article><h2>Reliability objectives</h2><div class=scroll><table><thead><tr><th>Measure</th><th>Goal</th><th>Evidence needed</th></tr></thead><tbody>
-<tr><td>Monthly availability</td><td>99.9%</td><td>Independent probes over a month</td></tr><tr><td>API p95</td><td>Under 300 ms</td><td>Network measurements under real use</td></tr><tr><td>AI numeric accuracy</td><td>99%</td><td>Human-scored response set</td></tr><tr><td>Recovery point</td><td>24 hours</td><td>Scheduled backup and restore drill logs</td></tr></tbody></table></div><p>Goals are unverified. The number filter only checks whether values appear in the calculation. It cannot verify meaning or guarantee accuracy.</p></article>
-</section><details><summary>Project brief · How the model works and where it can fail</summary>
-<p><b>Antonio Martino · Operations design and AI-assisted development</b></p><p>A shift lead has four hours to recover from a station outage. The key decision is whether to pay for expedited maintenance after moving qualified operators to spare stations. The lead approves each response. All data is fictional.</p>
-<p><b>Capacity.</b> Five independent zones each have 30 staffed stations and six compatible spares. Each active station yields five accepted demonstrations per hour. The first four hours produced 3,000. Forecast = 3,000 + 20 × stations running now + 5 × expedited repairs × (4 − repair hours).</p>
-<p><b>Constraints.</b> Moving operators within their zone is immediate and costs no extra labor. Maintenance can restore up to six additional stations in parallel at $80 each. Other failures persist through shift end. Regular wages are sunk costs. No overtime or cross-zone transfers.</p>
-<p><b>Decision rule.</b> Test every feasible combination. Choose the cheapest plan meeting target, breaking ties by output. If none succeeds, maximize output, minimize cost and escalate. The comparison shows representative plans. The protected option tests one extra hour, capped at four. Approving freezes the projection, without claiming repairs have finished.</p>
-<p><b>Validation before deployment.</b> Compare forecasts with held-out shift logs, measure absolute error and missed shortfalls, and verify operator qualifications and repair estimates with a lead. Correlated failures, setup delays and variable acceptance rates can erase a small margin. The recovery planner uses explicit arithmetic, without a live AI service or employer data.</p></details>
-<details><summary>Verify the simulation · Run local self-checks</summary><p>Checks use synthetic fixtures and never change the shift or contact a server.</p><button onclick="selfCheck()">Run checks</button><p id=checkResult aria-live=polite style="white-space:pre-line"></p></details><footer>ATLAS v0.17 &nbsp; · &nbsp; Antonio Martino &nbsp; · &nbsp; Synthetic data only &nbsp; · &nbsp; Simulation · Local history when available</footer></main>
-<script src="/flow.js"></script>
-<script src="/decision.js"></script>
-<script src="/operations.js"></script>
-<script src="/render.js"></script>
-<script src="/challenges.js"></script>
-<script src="/review.js"></script>
-<script src="/floor.js"></script>
-</html>
+<section class="split"><article><div class="tag">Field evaluation</div><h2>Can a shift lead decide faster?</h2><p>That question is still open. Try six timed scenarios with and without guidance. Results stay in this browser tab unless you download them.</p><br><button id="trial">Run a paired trial →</button></article>
+<article class="panel"><div class="tag">About the project</div><h2>Built by Antonio Martino</h2><p>I went from robotics operator to lab operations team lead. I built ATLAS with AI assistance to explore a question I care about. When does fixing a station actually increase shipments?</p><p class="muted">Independent portfolio simulation. No employer data or measured business savings.</p><p><a href="/simulator.html">Explore the 120-robot simulator and assistant →</a></p></article></section>
+<details><summary>Watch the 60-second animated explainer</summary><video controls playsinline preload="none" src="/ATLAS-60.webm"></video></details>
+<dialog id="study" aria-labelledby="title"><div class="row"><small>Local trial</small><button id="close">Close ×</button></div><h2 id="title"></h2><div id="task"></div></dialog>
+</main><footer><small>ATLAS / 1.0</small><a href="https://www.linkedin.com/in/antonio-martino-a68668455/">Antonio Martino on LinkedIn ↗</a></footer>
+<script src="/flow.js"></script><script>
+const el=id=>document.getElementById(id), presets=[[8,6,108,0],[8,6,72,0],[6,8,108,15],[7,8,84,0]]
+const controls=['up','down','cap','delay'].map(el)
+const money=n=>(n<0?'−':'')+'$'+Math.abs(n).toFixed(2)
+const input=([up,down,cap,delay])=>({up,down,cap,delay})
+const buttons=[...el('cases').children]
+let step=-1
+function render(){
+ const v=controls.map(c=>+c.value),s=input(v),{base,best,plans}=compareFlow(s)
+ const match=presets.findIndex(a=>String(a)===String(v))
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===match))
+ const rates=[s.up*12,s.down*12,s.cap]
+ el('stations').innerHTML=rates.map((r,i)=>'<div class="station '+(r===base?'limit':'')+'"><small>'+['Receiving','Packing','Dispatch'][i]+'</small><div><strong>'+r+'</strong> u/h</div><div class="bar"><i style="width:'+r/1.2+'%"></i></div>'+(r===base?'At capacity':(r-base)+' spare')+'</div>').join('')
+ el('pick').textContent=best.name+' · '+money(best.net)
+ el('why').textContent=best.cost?'After '+best.lag+' minutes, line speed rises from '+base+' to '+best.speed+' units/h. That adds '+best.units.toFixed(1)+' units this hour.':'The line ships '+base+' units this hour. Neither intervention yields a positive return.'
+ const alt=compareFlow({...s,cap:match===3?108:Math.max(48,s.cap-24)})
+ el('risk').textContent=match===3?'Dispatch rose to 108 units/h after the call. Covering receiving would have earned $38. Waiting earned $0.':'If dispatch falls to '+Math.max(48,s.cap-24)+' units/h, the best action is to '+alt.best.name.toLowerCase()+' ('+money(alt.best.net)+').'
+ el('plans').innerHTML=plans.map(p=>'<div class="line '+(p===best?'winner':'')+'"><span>'+p.name+'</span><span>+'+p.units.toFixed(1)+' units · '+money(p.net)+'</span></div>').join('')
+ el('math').textContent=plans.slice(1).map(p=>p.name+' earns ('+p.speed+' − '+base+') × '+(60-p.lag)+'/60 × $4 − $'+p.cost+' = '+money(p.net)+'.').join(' ')
+ el('tourText').textContent=step<0?'':['1 / 4   Packing limits shipments. Repair it and recover ten units.','2 / 4   Now dispatch is full. Repairing packing would waste $8.','3 / 4   Receiving is short. Even with a delay, two relief stations pay off.','4 / 4   The forecast was wrong. See why waiting missed $38 below.'][step]
+ el('tour').textContent=step<0?'Start guided tour →':step===3?'Finish tour ✓':'Next step →'
+}
+function load(i){controls.forEach((c,k)=>c.value=presets[i][k]);render()}
+controls.forEach((c,i)=>{for(const n of [[6,7,8,9],[6,7,8,9],[72,84,96,108,120],[0,5,10,15,20,25,30,35,40,45,50,55,60]][i])c.add(new Option(n+['','',' units/h',' min'][i],n));c.onchange=()=>{step=-1;render()}})
+buttons.forEach((b,i)=>b.onclick=()=>{step=-1;load(i)})
+el('loss').onclick=()=>{buttons[3].click();buttons[3].focus();el('desk').scrollIntoView()}
+el('tour').onclick=()=>{step=step===3?-1:step+1;load(Math.max(0,step))}
+load(0)
+const study=el('study'),task=el('task')
+el('close').onclick=()=>study.close()
+el('trial').onclick=()=>{
+ const rows=[],order=Math.random()<.5?0:1
+ const cases=[[9,7,108,5],[7,9,108,15],[8,8,120,10],[6,8,96,15],[9,9,120,10],[8,6,96,5]]
+ if(Math.random()<.5)cases.reverse()
+ function next(){
+ const i=rows.length
+ if(i===6){
+ el('title').textContent='Your trial results'
+ task.innerHTML=[false,true].map(flag=>{
+ const set=rows.filter(r=>r.guided===flag)
+ return '<p><b>'+(flag?'Guided':'Unaided')+'</b> · '+set.filter(r=>r.correct).length+'/3 optimal · '+(set.reduce((a,r)=>a+r.seconds,0)/3).toFixed(1)+' s average</p>'
+ }).join('')+'<p>One short session can reflect practice, interruptions and task order. The score measures agreement with the model under known conditions.</p><button>Download trial JSON ↓</button>'
+ task.querySelector('button').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,rows},null,2)],{type:'application/json'}));a.download='atlas-trial.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+ return
+ }
+ const guided=Boolean((i+order)%2),s=input(cases[i]),{plans,best}=compareFlow(s)
+ el('title').textContent='Decision '+(i+1)+' of 6 · '+(guided?'Guided':'Unaided')
+ task.innerHTML='<p>Receiving '+s.up*12+' · Packing '+s.down*12+' · Dispatch '+s.cap+' units/h</p><p>Cover adds 24 units/h to receiving after '+s.delay+' minutes for $10. Repair adds 12 units/h to packing after 10 minutes for $8.</p><p>The slowest stage sets output. Maximize net value over 60 minutes at $4 per extra unit.</p>'+(guided?'<p><b>ATLAS recommends '+best.name+' · '+money(best.net)+'</b></p>':'')+'<div class="cluster"></div>'
+ const start=performance.now()
+ plans.forEach(p=>{const b=document.createElement('button');b.textContent=p.name;b.onclick=()=>{
+ rows.push({...s,guided,choice:p.name,optimal:best.name,correct:p.net===best.net,seconds:+((performance.now()-start)/1000).toFixed(2)})
+ task.innerHTML='<p>Choice recorded.</p><button>'+(i===5?'Show results':'Ready for next decision')+'</button>';task.querySelector('button').onclick=next
+ };task.querySelector('div').append(b)})
+ }
+ el('title').textContent='Six one-hour decisions'
+ task.innerHTML='<p>Choose the highest net return. Three rounds include advice. Three leave the choice to you. Timing starts when each case appears and stops at your choice. Closing discards the session.</p><button class="primary">Begin trial</button>'
+ task.querySelector('button').onclick=next;study.showModal()
+}
+document.querySelector('video').parentElement.ontoggle=e=>{if(!e.target.open)document.querySelector('video').pause()}
+</script></body></html>

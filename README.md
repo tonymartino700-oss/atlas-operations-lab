@@ -1,3 +1,19 @@
+# ATLAS 1.0 · One crew, one hour
+
+[Try the decision brief](https://atlasopslab.com/) · [Full simulator](https://atlasopslab.com/simulator.html) · [Scenario data](https://atlasopslab.com/stress.csv)
+
+I built this independent simulation with AI assistance to explain a shift lead’s decision. Repairing packing earns a modeled $32 when dispatch has room. Cap dispatch at 72 units/hour and the same repair costs $8 with no extra shipments.
+
+## Where the planner fails
+
+Against a rule that fixes the smaller station count and waits on ties, the planner won 296 times, tied 2,688 and lost 88 across 3,072 equally weighted synthetic shifts. Its total advantage was $128, about $0.04 per hour. This narrow margin gives little reason to replace that rule on financial grounds alone. With seven receiving and eight packing stations and a forecast dispatch limit of 84, ATLAS waits. If dispatch actually allows 108 and relief is immediate, waiting misses $38.
+
+Run `npm test` with Node 22 or later. `stress.mjs` locks each choice before replaying 12 disruptions per baseline condition. It checks the no-surprise cases against the planner. `npm install && npm run build` produces dist. The home page uses public/flow.js. The deeper simulator is a separate exercise.
+
+## Human evaluation protocol
+
+Recruit 3–5 consenting operations leads for a pilot. Start with the timed trial before explaining the answers. Each person tackles one repair, one coverage and one wait case per condition. The starting condition and case direction are randomized. Use a single uninterrupted session per person. Collect only voluntarily shared JSON. Report each person’s guided minus unaided optimal-choice count and mean seconds, including regressions. Record interruptions separately. Ask which missing constraint would change each decision. These are small practice tasks with visible recommendations and possible learning effects. No human outcomes have been established.
+
 ![ATLAS Robotics Operations Lab](public/ATLAS.png)
 
 # ATLAS | Robotics Operations Lab
@@ -8,7 +24,7 @@ What should a shift lead do when a station is down and its operator is away? Rep
 
 ## Start here
 
-Select **Start guided demo** to see a repair, a coverage assignment and the resulting recovery without editing your shift. Then try **Apply next step** on the live simulation. Inspect **Industry cases** for two short exercises based on public reports.
+Open the full simulator and select **Start guided demo** to see a repair, a coverage assignment and the resulting recovery without editing your shift. Then try **Apply next step** on the live simulation. Inspect **Industry cases** for two short exercises based on public reports.
 
 | Decision | How ATLAS evaluates it | What the reviewer can check |
 | --- | --- | --- |
@@ -34,7 +50,7 @@ The optional hosted model selects a type of analysis. The browser ranks actions,
 5. Save a snapshot or download the handoff. Explore other shifts without affecting the first. Use a separate browser profile for a fresh demo.
 
 ## Architecture
-- index.html loads browser scripts from public. The operations, render, challenges, review and floor scripts implement the browser simulation, Canvas projection, IndexedDB snapshots, and independent legacy exercises. A visible live tab advances one minute per ten seconds until minute 480. Reset replaces one shift. Up to twelve handoffs are stored. Browser storage can be cleared, and simultaneous tabs can overwrite one another.
+- simulator.html loads browser scripts from public. The operations, render, challenges, review and floor scripts implement the browser simulation, Canvas projection, IndexedDB snapshots, and independent legacy exercises. A visible live tab advances one minute per ten seconds until minute 480. Reset replaces one shift. Up to twelve handoffs are stored. Browser storage can be cleared, and simultaneous tabs can overwrite one another.
 - netlify/functions/copilot.mjs invokes gateway.mjs with the existing Netlify AI gateway and a conditional Blobs quota reservation. director.mjs validates a bounded snapshot and maps an optional model response to an allowlisted analysis. Calculations stay local. Use synthetic questions only. When unavailable, local keyword analysis remains active.
 - Role selection demonstrates differences in controls. It provides no authentication or server authorization. A production installation would need identity, an audited shared database, calibrated sensors and validated cost assumptions.
 - Schedules use 60 people per shift across 12 projects. A present operator can cover one extra pair in the same project. A fault overrides absence when counting idle capacity. Projection holds present status fixed. The stress test bounds capacity before project constraints. The baseline uses generated 90-day history. Monthly relief value extrapolates the current pace over 30 shifts.

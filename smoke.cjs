@@ -1,6 +1,6 @@
 // Structural smoke test. No browser, storage, network or visual layout.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
-const html=fs.readFileSync(__dirname+'/index.html','utf8'),markup=html.split('<script')[0]
+const html=fs.readFileSync(__dirname+'/simulator.html','utf8'),markup=html.split('<script')[0]
 const rest=Array.from(html.matchAll(/<script src="[/]([a-z]+[.]js)"/g),m=>fs.readFileSync(__dirname+'/public/'+m[1],'utf8')).join('\n')
 const elements={}
 const ctx=new Proxy({},{get:()=>()=>{}})
